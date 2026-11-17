@@ -17,6 +17,7 @@ import './layout-fixes.css'
 import './mobile-ux.css'
 import './polish-pass.css'
 import './feedback-fixes.css'
+import './build-proof.css'
 import { initBrandMotion } from './brand-motion.js'
 import { initMobileHorizontalScroll } from './mobile-horizontal-scroll.js'
 

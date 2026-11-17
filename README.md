@@ -36,7 +36,7 @@ The production output will be in `dist/`.
 
 ## Before launch
 
-1. Replace the stylized CSS prototype art with real V2 photos/video when available.
+1. Add newer photos/video of the current version to the "Building in public" section (`buildSteps` in `src/App.jsx`, files in `public/build/`).
 2. Connect the email field to a true inline waitlist endpoint (Formspree, Loops, Supabase, etc.).
 3. Add analytics (Plausible, PostHog, Google Analytics, etc.).
 4. Confirm Instagram URL / desired public build account.

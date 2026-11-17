@@ -213,7 +213,6 @@ export function initMobileHorizontalScroll() {
     scenes = [
       createScene('.value-split', 'mobile-hscene--values'),
       createScene('.pillars', 'mobile-hscene--pillars'),
-      createScene('.build-board', 'mobile-hscene--build'),
     ].filter(Boolean)
 
     scenes.forEach(measure)

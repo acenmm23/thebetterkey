@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowRight } from 'lucide-react'
+import { ArrowDown, ArrowRight, ArrowUpRight, X } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import betterKeyKey from './assets/betterkey-key.webp'
 import deadboltImg from './assets/deadbolt.webp'
@@ -265,9 +265,114 @@ function Manifesto() {
   return <section className="manifesto"><div className="shell manifesto-inner"><span className="eyebrow light">WHY</span><p className="manifesto-copy">Opening your home should be <span>boring.</span><br/>Fast. Physical. Reliable.<br/><i>One press and you’re in.</i></p></div></section>
 }
 
+const BUILD_LOG_URL = 'https://ahsonengineers.com/projects/betterkey/'
+
+const buildSteps = [
+  {
+    key: 'v1',
+    video: { src: './build/betterkey-v1-door.mp4', poster: './build/betterkey-v1-door-poster.jpg' },
+    alt: 'The green V1 BetterKey prototype mounted on a wooden test rig, with the electronics spread across the bench below it',
+    label: '01 · V1',
+    title: 'Prove it moves.',
+    copy: 'The first prototype on a wooden test rig, electronics still on the bench. Big on purpose. It only had to show that one press could turn a real deadbolt.',
+  },
+  {
+    key: 'v1-v4',
+    src: './build/betterkey-v1-v4-800.jpg',
+    full: './build/betterkey-v1-v4-1500.jpg',
+    srcSet: './build/betterkey-v1-v4-800.jpg 800w, ./build/betterkey-v1-v4-1500.jpg 1500w',
+    alt: 'A small white V4 BetterKey enclosure next to the much larger green V1 enclosure on a notebook',
+    label: '02 · V1 → V4',
+    title: 'Shrink it down.',
+    copy: 'V4 (white) next to V1 (green). Every version since V1 fits the same motor, batteries and electronics into less space.',
+  },
+  {
+    key: 'prints',
+    src: './build/betterkey-prints-800.jpg',
+    full: './build/betterkey-prints-1320.jpg',
+    srcSet: './build/betterkey-prints-800.jpg 800w, ./build/betterkey-prints-1320.jpg 1320w',
+    alt: 'Several 3D-printed BetterKey enclosures in navy, orange, green and white on a desk with a gearmotor, battery pack and digital calipers',
+    label: '03 · Every print',
+    title: 'Find what fails.',
+    copy: 'Each print shows what CAD can’t: how parts fit, go together and pack around the lock. Build it, break it, fix it, print the next one.',
+  },
+  {
+    key: 'cad',
+    src: './build/betterkey-cad-800.jpg',
+    full: './build/betterkey-cad-1440.jpg',
+    srcSet: './build/betterkey-cad-800.jpg 800w, ./build/betterkey-cad-1440.jpg 1440w',
+    alt: 'CAD model of the V4A3 BetterKey enclosure with two cylindrical batteries under a sliding lid',
+    label: '04 · Now · V4A3',
+    title: 'One tidy enclosure.',
+    copy: 'Two CR123A cells under a sliding lid, a removable motor housing and a cover for the electronics. In CAD now, and being printed and tested next.',
+  },
+]
+
 function BuildStory() {
+  const dialogRef = useRef(null)
+  const [zoomed, setZoomed] = useState(null)
+
+  useEffect(() => {
+    const dialog = dialogRef.current
+    if (!dialog) return
+    if (zoomed && !dialog.open) dialog.showModal()
+    if (!zoomed && dialog.open) dialog.close()
+  }, [zoomed])
+
   return (
-    <section className="section shell build" id="build"><div className="build-grid"><div className="build-copy"><span className="eyebrow">BUILDING IN PUBLIC</span><h2 className="section-title">Not a render.<br/>A product in progress.</h2><p>theBetterKey is being designed, printed, wired, broken, rebuilt, and tested in public. Follow the messy part, not just the launch photos.</p><a href="https://instagram.com/ahsonmade" target="_blank" rel="noreferrer" className="outline-link">Follow the build <ArrowRight size={15}/></a></div><div className="build-board" aria-label="Build progress collage"><div className="build-card build-card-a"><span className="mono-label">V1 / MECHANISM</span><div className="prototype-sketch"><div className="sketch-device"><span/></div><div className="dimension d1">65 mm</div><div className="dimension d2">motor</div></div><p>Make it move.</p></div><div className="build-card build-card-b"><span className="mono-label">V2 / ELECTRONICS</span><div className="pcb-art"><span className="chip chip-main">MCU</span><span className="chip chip-driver">DRV</span><i className="trace t1"/><i className="trace t2"/><i className="trace t3"/><i className="trace t4"/></div><p>Shrink it down.</p></div><div className="build-card build-card-c"><span className="mono-label">NEXT / PRODUCT</span><div className="future-device"><span>thebetterkey</span><i/></div><p>Then make it beautiful.</p></div></div></div></section>
+    <section className="section shell proof" id="build">
+      <div className="proof-head">
+        <div>
+          <span className="eyebrow">BUILDING IN PUBLIC</span>
+          <h2 className="section-title">Not a render.<br/>A product in progress.</h2>
+        </div>
+        <div className="proof-intro">
+          <p>theBetterKey is being designed, printed, wired, broken, rebuilt and tested in public. These are real prototypes off the bench, not launch photos.</p>
+          <div className="proof-links">
+            <a href="https://instagram.com/ahsonmade" target="_blank" rel="noreferrer" className="outline-link">Follow the build <ArrowRight size={15}/></a>
+            <a href={BUILD_LOG_URL} target="_blank" rel="noreferrer" className="text-link">Full build log <ArrowUpRight size={15}/></a>
+          </div>
+        </div>
+      </div>
+
+      <ol className="proof-grid">
+        {buildSteps.map((step) => (
+          <li className={`proof-tile proof-tile--${step.key}`} key={step.key}>
+            <div className="proof-media">
+              {step.video ? (
+                <video controls playsInline preload="none" poster={step.video.poster} aria-label={step.alt}>
+                  <source src={step.video.src} type="video/mp4" />
+                </video>
+              ) : (
+                <button type="button" className="proof-zoom" onClick={() => setZoomed(step)} aria-label={`Enlarge photo: ${step.title}`}>
+                  <img src={step.src} srcSet={step.srcSet} sizes={step.key === 'v1-v4' ? '(max-width: 900px) 100vw, 64vw' : '(max-width: 900px) 100vw, (max-width: 1100px) 64vw, 31vw'} alt={step.alt} loading="lazy" decoding="async" />
+                </button>
+              )}
+            </div>
+            <div className="proof-caption">
+              <span className="mono-label">{step.label}</span>
+              <h3>{step.title}</h3>
+              <p>{step.copy}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <dialog
+        className="proof-lightbox"
+        ref={dialogRef}
+        onClose={() => setZoomed(null)}
+        onClick={(e) => { if (e.target === e.currentTarget) setZoomed(null) }}
+      >
+        {zoomed && (
+          <figure>
+            <img src={zoomed.full} alt={zoomed.alt} />
+            <figcaption><span className="mono-label">{zoomed.label}</span> {zoomed.title}</figcaption>
+          </figure>
+        )}
+        <button type="button" className="proof-lightbox-close" onClick={() => setZoomed(null)} aria-label="Close photo"><X size={20}/></button>
+      </dialog>
+    </section>
   )
 }
 

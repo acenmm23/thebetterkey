@@ -1,0 +1,288 @@
+/* Building in public: real prototype photos and the V1 test-rig video.
+   Uses its own .proof-* names so none of the older .build-* layers apply. */
+
+.proof-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: end;
+  margin-bottom: 64px;
+}
+
+.proof-head .eyebrow {
+  display: block;
+  margin-bottom: 22px;
+}
+
+.proof-intro p {
+  margin: 0 0 26px;
+  max-width: 470px;
+  font-size: 18px;
+  line-height: 1.55;
+  letter-spacing: -.02em;
+  color: var(--muted);
+}
+
+.proof-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
+}
+
+.proof-links .text-link {
+  border-bottom: 1px solid transparent;
+  padding: 4px 0;
+  transition: border-color .2s;
+}
+
+.proof-links .text-link:hover {
+  border-color: currentColor;
+}
+
+/* Desktop: the tall V1 video on the left, the three photos building toward
+   "now" on the right. */
+.proof-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-areas:
+    "v1 v1 v1 v1 v14 v14 v14 v14 v14 v14 v14 v14"
+    "v1 v1 v1 v1 prt prt prt prt cad cad cad cad";
+  gap: 40px 28px;
+  counter-reset: none;
+}
+
+.proof-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.proof-tile--v1 { grid-area: v1; }
+.proof-tile--v1-v4 { grid-area: v14; }
+.proof-tile--prints { grid-area: prt; }
+.proof-tile--cad { grid-area: cad; }
+
+.proof-media {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  background: var(--bone-2);
+  border: 1px solid var(--line);
+  box-shadow: 0 24px 60px rgba(64, 53, 39, .10);
+}
+
+.proof-tile--v1-v4 .proof-media { aspect-ratio: 2 / 1; }
+.proof-tile--prints .proof-media,
+.proof-tile--cad .proof-media { aspect-ratio: 4 / 3; }
+
+/* The video tile stretches to match the two photo rows beside it. */
+.proof-tile--v1 .proof-media {
+  flex: 1;
+  min-height: 520px;
+}
+
+.proof-media img,
+.proof-media video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.proof-media video {
+  position: absolute;
+  inset: 0;
+  background: #1c1b18;
+}
+
+.proof-tile--v1-v4 .proof-media img { object-position: 50% 22%; }
+.proof-tile--cad .proof-media img { object-position: 62% 40%; }
+
+.proof-zoom {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.proof-zoom img {
+  transition: transform .6s cubic-bezier(.2, .8, .2, 1);
+}
+
+.proof-zoom:hover img {
+  transform: scale(1.035);
+}
+
+.proof-zoom:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -6px;
+  border-radius: 24px;
+}
+
+.proof-caption {
+  display: grid;
+  gap: 8px;
+  padding-right: 12px;
+}
+
+.proof-caption .mono-label {
+  color: var(--muted);
+}
+
+.proof-tile--cad .proof-caption .mono-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.proof-tile--cad .proof-caption .mono-label::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--acid);
+  box-shadow: 0 0 0 3px rgba(23, 23, 20, .9);
+}
+
+.proof-caption h3 {
+  margin: 0;
+  font-size: 25px;
+  line-height: 1.05;
+  letter-spacing: -.045em;
+}
+
+.proof-caption p {
+  margin: 0;
+  max-width: 480px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* Lightbox */
+.proof-lightbox {
+  width: min(1240px, calc(100vw - 48px));
+  max-height: calc(100dvh - 48px);
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  background: var(--ink);
+  color: var(--bone);
+  overflow: hidden;
+}
+
+.proof-lightbox::backdrop {
+  background: rgba(23, 23, 20, .78);
+  backdrop-filter: blur(6px);
+}
+
+.proof-lightbox figure {
+  margin: 0;
+}
+
+.proof-lightbox img {
+  display: block;
+  width: 100%;
+  max-height: calc(100dvh - 120px);
+  object-fit: contain;
+  background: #0f0f0d;
+}
+
+.proof-lightbox figcaption {
+  padding: 18px 24px 20px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+
+.proof-lightbox figcaption .mono-label {
+  margin-right: 10px;
+  color: #9c978e;
+}
+
+.proof-lightbox-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(242, 235, 223, .92);
+  color: var(--ink);
+}
+
+@media (max-width: 1100px) and (min-width: 901px) {
+  .proof-grid {
+    grid-template-areas:
+      "v1 v1 v1 v1 v1 v14 v14 v14 v14 v14 v14 v14"
+      "v1 v1 v1 v1 v1 prt prt prt prt prt prt prt"
+      "cad cad cad cad cad cad cad cad cad cad cad cad";
+  }
+
+  .proof-tile--cad .proof-media { aspect-ratio: 2.4 / 1; }
+}
+
+@media (max-width: 900px) {
+  .proof-head {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+
+  .proof-intro p {
+    font-size: 16px;
+  }
+
+  .proof-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas: none;
+    gap: 40px;
+  }
+
+  .proof-tile--v1,
+  .proof-tile--v1-v4,
+  .proof-tile--prints,
+  .proof-tile--cad {
+    grid-area: auto;
+  }
+
+  .proof-media {
+    border-radius: 20px;
+  }
+
+  .proof-tile--v1 .proof-media {
+    flex: none;
+    min-height: 0;
+    aspect-ratio: 4 / 5;
+  }
+
+  .proof-tile--v1-v4 .proof-media,
+  .proof-tile--prints .proof-media,
+  .proof-tile--cad .proof-media {
+    aspect-ratio: 3 / 2;
+  }
+
+  .proof-caption h3 {
+    font-size: 22px;
+  }
+
+  .proof-lightbox {
+    width: calc(100vw - 24px);
+    border-radius: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .proof-zoom img { transition: none; }
+  .proof-zoom:hover img { transform: none; }
+}
