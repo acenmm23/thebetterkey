@@ -4,9 +4,6 @@ import betterKeyKey from './assets/betterkey-key.webp'
 import deadboltImg from './assets/deadbolt.webp'
 
 const WAITLIST_URL = 'https://forms.gle/jDQy3swL2g5gwGGq8'
-const HERO_WORDS = ['Your', 'front', 'door', 'should', 'work', 'like', 'your', 'car.']
-
-const clamp01 = (value) => Math.min(1, Math.max(0, value))
 
 function NoCloudGraphic() {
   return (
@@ -58,8 +55,8 @@ function LockDemo() {
     <div className={`compact-demo ${locked ? 'is-locked' : 'is-unlocked'}`}>
       <div className="compact-demo-copy">
         <span className="eyebrow">TRY IT</span>
-        <h3>Press the key.<br/>Deadbolt turns.</h3>
-        <p>No app in the middle. No fake door diagram either.</p>
+        <h3>Click the button on the key.</h3>
+        <p>Watch the deadbolt turn.</p>
       </div>
 
       <div className="compact-key-zone">
@@ -92,96 +89,20 @@ function LockDemo() {
 }
 
 function Hero() {
-  const heroRef = useRef(null)
-  const [progress, setProgress] = useState(0)
-
-  useEffect(() => {
-    const desktop = window.matchMedia('(min-width: 901px)')
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
-
-    if (!desktop.matches || reducedMotion.matches) return undefined
-
-    let rafId = 0
-
-    const update = () => {
-      const hero = heroRef.current
-      if (!hero) return
-
-      const heroTop = hero.getBoundingClientRect().top + window.scrollY
-      const start = heroTop + 170
-      const travel = Math.max(760, Math.min(1040, window.innerHeight * 1.05))
-      setProgress(clamp01((window.scrollY - start) / travel))
-    }
-
-    const scheduleUpdate = () => {
-      if (rafId) return
-      rafId = window.requestAnimationFrame(() => {
-        rafId = 0
-        update()
-      })
-    }
-
-    update()
-    window.addEventListener('scroll', scheduleUpdate, { passive: true })
-    window.addEventListener('resize', scheduleUpdate)
-
-    return () => {
-      window.removeEventListener('scroll', scheduleUpdate)
-      window.removeEventListener('resize', scheduleUpdate)
-      if (rafId) window.cancelAnimationFrame(rafId)
-    }
-  }, [])
-
-  const shrink = clamp01((progress - 0.10) / 0.46)
-  const posterScale = 1 - (0.16 * shrink)
-  const posterFade = clamp01((progress - 0.48) / 0.16)
-  const posterOpacity = 1 - posterFade
-
-  const compactIn = clamp01((progress - 0.46) / 0.18)
-  const compactOut = 1 - clamp01((progress - 0.92) / 0.08)
-  const compactOpacity = compactIn * compactOut
-  const compactY = 14 * (1 - compactIn)
-
   return (
-    <section className="hero shell" id="top" ref={heroRef}>
-      <div className="hero-kicker reveal">A better way through the front door.</div>
+    <section className="hero shell" id="top">
+      <h1 className="display hero-title reveal">
+        Your front door<br/>should work<br/><em>like your car.</em>
+      </h1>
 
-      <div
-        className="hero-title-scroll"
-        style={{ transform: `scale(${posterScale})`, opacity: posterOpacity }}
-      >
-        <h1 className="display hero-title reveal reveal-delay-1">
-          Your front door<br/>should work<br/><em>like your car.</em>
-        </h1>
-      </div>
-
-      <p
-        className="hero-compact-line"
-        aria-hidden="true"
-        style={{ opacity: compactOpacity, transform: `translateY(${compactY}px)` }}
-      >
-        {HERO_WORDS.map((word, index) => {
-          const wordIn = clamp01((progress - (0.47 + index * 0.035)) / 0.10)
-          return (
-            <span
-              key={word}
-              className={index >= 5 ? 'hero-compact-outline' : undefined}
-              style={{ opacity: wordIn, transform: `translateY(${(1 - wordIn) * 12}px)` }}
-            >
-              {word}
-            </span>
-          )
-        })}
-      </p>
-
-      <div className="hero-clarity reveal reveal-delay-2">
-        <div className="hero-clarity-copy">
-          <span className="eyebrow">THE PRODUCT</span>
-          <h2>A button on your key.<br/>A motor on your deadbolt.</h2>
-          <p>Press while you are walking up. BetterKey turns the deadbolt you already have. No phone. No Wi-Fi. No subscription. Your physical key still works normally.</p>
+      <div className="hero-sub reveal reveal-delay-1">
+        <p>A button on your key and a small motor on the deadbolt you already have. Press it on the way to the door. No phone, no Wi-Fi, no subscription, and your regular key still works.</p>
+        <div className="hero-actions">
+          <a className="hero-cta" href="#waitlist">Join the waitlist <ArrowRight size={16} strokeWidth={1.8}/></a>
+          <a href="#why" className="text-link">Why it matters <ArrowDown size={16}/></a>
         </div>
-        <a href="#why" className="text-link">Why it matters <ArrowDown size={16}/></a>
       </div>
+
       <LockDemo />
     </section>
   )
@@ -208,7 +129,6 @@ function WhyBetterKey() {
         <article className="value-case"><span className="eyebrow">FOR SOME PEOPLE</span><h3>That same small change<br/><em>can mean a lot more.</em></h3><p>For anyone who finds gripping or twisting a key difficult, pressing a button can make everyday entry meaningfully easier.</p></article>
       </div>
       <div className="situational-note"><span className="eyebrow">AND SOMETIMES</span><p><strong>A button is simply easier.</strong> In the dark, in the cold, with gloves on, or in moments where a keyway asks for more precision than a press.</p></div>
-      <div className="why-statement"><div><span>Keep the key.</span> <strong>Add the option.</strong></div><p>Use whichever makes sense in the moment. Nothing about normal key entry goes away.</p></div>
     </section>
   )
 }
@@ -253,7 +173,7 @@ const pillars = [
 function HowItWorks() {
   return (
     <section className="section shell" id="how">
-      <div className="section-head"><span className="eyebrow">THE IDEA</span><h2 className="section-title">Smart-home ease.<br/>Without the smart-home ritual.</h2></div>
+      <div className="section-head"><span className="eyebrow">HOW IT WORKS</span><h2 className="section-title">A button, a motor,<br/>and the lock you already have.</h2></div>
       <div className="pillars">
         {pillars.map(({image, imageClass, graphic, index, title, copy}) => <article className="pillar" key={index}><div className="pillar-top"><span>{index}</span></div><div className="pillar-visual">{graphic === 'no-cloud' ? <NoCloudGraphic /> : <img src={image} alt="" className={imageClass} aria-hidden="true" />}</div><div><h3>{title}</h3><p>{copy}</p></div></article>)}
       </div>

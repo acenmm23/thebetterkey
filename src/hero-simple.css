@@ -1,0 +1,88 @@
+/* Hero: one headline, one plain sentence, one call to action, then the demo. */
+
+.hero-sub {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px 48px;
+  margin: 44px 0 56px;
+  padding-left: 44%;
+}
+
+.hero-sub p {
+  margin: 0;
+  max-width: 520px;
+  font-size: 19px;
+  line-height: 1.5;
+  letter-spacing: -.02em;
+}
+
+.hero-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.hero-cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(23, 23, 20, .18);
+}
+
+.hero-cta svg {
+  color: var(--acid);
+}
+
+/* An older layer swapped the demo's caption text in through ::after.
+   Show the real paragraph instead. */
+.compact-demo-copy p {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.compact-demo-copy p::after {
+  content: none;
+}
+
+@media (max-width: 1100px) {
+  .hero-sub {
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero-sub {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 22px;
+    margin: 28px 0 36px;
+  }
+
+  .hero-sub p {
+    font-size: 17px;
+  }
+
+  .hero-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 22px;
+  }
+}
