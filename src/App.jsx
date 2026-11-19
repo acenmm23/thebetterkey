@@ -1,5 +1,5 @@
 import { ArrowDown, ArrowRight, ArrowUpRight, X } from 'lucide-react'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import betterKeyKey from './assets/betterkey-key.webp'
 import deadboltImg from './assets/deadbolt.webp'
 
@@ -96,7 +96,7 @@ function Hero() {
       </h1>
 
       <div className="hero-sub reveal reveal-delay-1">
-        <p>A button on your key and a small motor on the deadbolt you already have. Press it on the way to the door. No phone, no Wi-Fi, no subscription, and your regular key still works.</p>
+        <p>A button on your key and a small motor on the deadbolt you already have. Press it on the way to the door. No phone, no Wi&#8209;Fi, no subscription, and your regular key still works.</p>
         <div className="hero-actions">
           <a className="hero-cta" href="#waitlist">Join the waitlist <ArrowRight size={16} strokeWidth={1.8}/></a>
           <a href="#why" className="text-link">Why it matters <ArrowDown size={16}/></a>
@@ -298,10 +298,19 @@ function BuildStory() {
 
 function Waitlist() {
   const [email, setEmail] = useState('')
-  const formUrl = useMemo(() => WAITLIST_URL, [])
-  function handleSubmit(e) { e.preventDefault(); if (email.trim()) navigator.clipboard?.writeText(email.trim()).catch(() => {}); window.open(formUrl, '_blank', 'noopener,noreferrer') }
+  const [status, setStatus] = useState('')
+  async function handleSubmit(e) {
+    e.preventDefault()
+    // Open the form first, inside the click, so pop-up blockers allow it.
+    window.open(WAITLIST_URL, '_blank', 'noopener,noreferrer')
+    let copied = false
+    try { await navigator.clipboard.writeText(email.trim()); copied = true } catch { copied = false }
+    setStatus(copied
+      ? 'The sign-up form opened in a new tab. Your email is copied, so just paste it in.'
+      : 'The sign-up form opened in a new tab. Enter your email there to finish.')
+  }
   return (
-    <section className="waitlist" id="waitlist"><div className="shell waitlist-inner"><div><span className="eyebrow light">EARLY ACCESS</span><h2>Be first<br/>through the door.</h2></div><div className="waitlist-right"><p>Join the list for prototype updates, early testing, and first access when theBetterKey is ready.</p><form onSubmit={handleSubmit}><label className="sr-only" htmlFor="email">Email address</label><input id="email" type="email" required value={email} onChange={e => setEmail(e.target.value)} placeholder="you@email.com"/><button type="submit">Join waitlist <ArrowRight size={17}/></button></form><small>For now this opens the current waitlist form. We’ll connect true one-step signup next.</small></div></div></section>
+    <section className="waitlist" id="waitlist"><div className="shell waitlist-inner"><div><span className="eyebrow light">EARLY ACCESS</span><h2>Be first<br/>through the door.</h2></div><div className="waitlist-right"><p>Join the list for prototype updates, early testing, and first access when theBetterKey is ready.</p><form onSubmit={handleSubmit}><label className="sr-only" htmlFor="email">Email address</label><input id="email" type="email" required value={email} onChange={e => setEmail(e.target.value)} placeholder="you@email.com"/><button type="submit">Join the waitlist <ArrowUpRight size={17}/></button></form><p className="waitlist-status" aria-live="polite">{status}</p><small>Opens a short sign-up form in a new tab.</small></div></div></section>
   )
 }
 

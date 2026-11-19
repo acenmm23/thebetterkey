@@ -17,6 +17,7 @@ import './polish-pass.css'
 import './feedback-fixes.css'
 import './build-proof.css'
 import './hero-simple.css'
+import './ux-pass.css'
 import { initBrandMotion } from './brand-motion.js'
 import { initMobileHorizontalScroll } from './mobile-horizontal-scroll.js'
 

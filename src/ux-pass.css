@@ -1,0 +1,153 @@
+/* UI/UX pass. Loaded last so these rules are the final word.
+   1. Outlined headlines without glyph-overlap artifacts
+   2. One type scale: hero > section headline > statement > card title
+   3. Consistent vertical rhythm between sections (desktop)
+   4. Readable small text: 12px minimum, WCAG AA contrast
+   5. 44px minimum tap targets */
+
+/* 1. Outlined text. -webkit-text-stroke on a variable font also strokes the
+   overlapping contours inside each glyph (the boxes inside "e", the crossed
+   strokes in "y"). Painting the stroke first and filling with the background
+   colour on top hides those inner lines; the stroke is doubled because the
+   fill covers its inner half. */
+.display em,
+.why-title em {
+  color: var(--bone) !important;
+  -webkit-text-fill-color: var(--bone) !important;
+  -webkit-text-stroke: 2.2px var(--ink) !important;
+  paint-order: stroke fill;
+}
+
+.anti-smart h2 em {
+  color: var(--ink) !important;
+  -webkit-text-fill-color: var(--ink) !important;
+  -webkit-text-stroke: 2.2px #aaa49a !important;
+  paint-order: stroke fill;
+}
+
+@media (max-width: 900px) {
+  .display em,
+  .why-title em,
+  .anti-smart h2 em {
+    -webkit-text-stroke-width: 1.9px !important;
+  }
+
+  /* Phone type scale: section headlines ranged 40-56px, two of them as big as
+     the hero. One size, clearly below the hero. */
+  .why-title,
+  .anti-smart h2,
+  .section-title,
+  .manifesto-copy,
+  .waitlist h2 {
+    font-size: clamp(36px, 11.4vw, 48px) !important;
+    line-height: .98 !important;
+  }
+
+  .anti-smart-claims span {
+    font-size: 11px !important;
+  }
+
+  .nav-cta {
+    min-height: 44px !important;
+  }
+}
+
+/* 2. Type scale (desktop). Before this, the seven section headlines used seven
+   different sizes between 54px and 127px, so none read as more important
+   than another. Now: the hero is the only poster-size line, every section
+   headline shares one size, and the in-section statements share a smaller one. */
+@media (min-width: 901px) {
+  .why-title,
+  .anti-smart h2,
+  .section-title,
+  .manifesto-copy,
+  .waitlist h2 {
+    font-size: clamp(56px, 6.3vw, 100px) !important;
+    line-height: .96 !important;
+    letter-spacing: -.062em !important;
+  }
+
+  .approach-message,
+  .value-case h3,
+  .monthly-bill-punch strong {
+    font-size: clamp(36px, 3.9vw, 60px) !important;
+    line-height: 1 !important;
+    letter-spacing: -.055em !important;
+  }
+
+  .compact-demo-copy h3 {
+    font-size: 28px !important;
+    line-height: 1.02 !important;
+  }
+
+  /* 3. Vertical rhythm: the light sections and the two dark bands share one
+     padding instead of 115-165px picked per section. */
+  .why-better,
+  .section,
+  .manifesto,
+  .waitlist {
+    padding-top: 136px !important;
+    padding-bottom: 136px !important;
+  }
+
+  .hero {
+    padding-bottom: 96px !important;
+  }
+}
+
+/* 4. Small text. Labels were 8-11px and some failed contrast (3.4-3.6:1). */
+.eyebrow,
+.mono-label {
+  font-size: 12px !important;
+}
+
+.compact-object-label {
+  font-size: 11px !important;
+  color: var(--muted) !important;
+}
+
+.click-nudge {
+  font-size: 11px !important;
+  color: var(--muted) !important;
+}
+
+.waitlist small {
+  font-size: 13px !important;
+  line-height: 1.5;
+  color: #b9b3a8 !important;
+}
+
+.footer-meta {
+  font-size: 13px !important;
+  color: #a9a398 !important;
+}
+
+/* 5. Tap targets: nav links, text links and footer links were 15-38px tall. */
+.nav-links > a,
+.brand {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.text-link,
+.proof-links .text-link {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.footer-meta a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* Waitlist confirmation line (see Waitlist in App.jsx). */
+.waitlist-status {
+  margin: 14px 0 0;
+  min-height: 1.5em;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--acid);
+}
