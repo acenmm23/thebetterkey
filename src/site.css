@@ -69,6 +69,7 @@ picture { display: contents; } picture source { display: none; }
 .moment { position: relative; display: flex; align-items: flex-end; flex: 0 0 clamp(250px, 27vw, 370px); aspect-ratio: 3 / 4; padding: 26px; overflow: hidden; border-radius: 28px; scroll-snap-align: start; color: #fff; background: var(--door); }
 .moment div { position: relative; z-index: 1; } .moment h3 { font-size: clamp(30px, 3vw, 42px); letter-spacing: -.03em; } .moment p { margin-top: 8px; font-size: 18px; line-height: 1.35; }
 .after-dark { background: #101a2b; } .gloves-on { background: #a63d2a; } .stiff-hands { background: #ecd6c3; color: var(--ink); } .pouring-rain { background: #4b6470; }
+.moments-note { display: block; padding: 14px var(--edge) 0; font-size: 14px; color: var(--soft); }
 .has-shot { color: #fff; } .has-shot::after { content: ''; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgb(12 14 15 / .8)); }
 
 .without { padding: clamp(80px, 10vw, 150px) var(--edge); background: var(--deep); color: #fff; text-align: center; }

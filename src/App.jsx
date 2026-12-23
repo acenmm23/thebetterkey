@@ -166,7 +166,7 @@ function HowItWorks() {
 }
 
 const moments = [
-  { slot: 'hands-full', title: 'Hands full', copy: 'Groceries in both arms, one thumb free.' },
+  { slot: 'hands-full', title: 'Hands full', copy: 'An armful of groceries, one thumb free.' },
   { slot: 'after-dark', title: 'After dark', copy: 'No hunting for the keyhole by phone light.' },
   { slot: 'gloves-on', title: 'Gloves on', copy: 'A press works when fingertips don’t.' },
   { slot: 'stiff-hands', title: 'Stiff hands', copy: 'For anyone who finds gripping and twisting a key hard, this is the big one.' },
@@ -191,6 +191,7 @@ function Moments() {
           return <li key={slot} className={`moment ${slot} ${media ? 'has-shot' : ''}`}>{media && <Shot media={media} alt="" />}<div><h3>{title}</h3><p>{copy}</p></div></li>
         })}
       </ul>
+      <small className="moments-note">Concept images</small>
     </section>
   )
 }
