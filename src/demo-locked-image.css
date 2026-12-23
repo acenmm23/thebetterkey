@@ -1,7 +1,0 @@
-/* Final locked state: bolt extended. Use the checked-in asset instead of an embedded data URI. */
-.compact-demo.is-locked .compact-lock-zone {
-  background-image: url('./assets/deadbolt-extended.png') !important;
-  background-position: center center !important;
-  background-size: cover !important;
-  background-repeat: no-repeat !important;
-}

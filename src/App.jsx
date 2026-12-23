@@ -1,189 +1,10 @@
-import { ArrowDown, ArrowRight, ArrowUpRight, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
-import betterKeyKey from './assets/betterkey-key.webp'
-import deadboltImg from './assets/deadbolt.webp'
+import deadboltPhoto from './assets/deadbolt-extended.png'
+import { BatteryArt, DoorArt, KeyArt } from './Drawings.jsx'
+import { shot } from './shots.js'
 
 const WAITLIST_URL = 'https://forms.gle/jDQy3swL2g5gwGGq8'
-
-function NoCloudGraphic() {
-  return (
-    <svg className="pillar-cloud-svg" viewBox="0 0 320 240" aria-hidden="true">
-      <g fill="none" stroke="currentColor" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="126" y="35" width="70" height="126" rx="14" />
-        <line x1="147" y1="48" x2="175" y2="48" />
-        <rect x="50" y="103" width="65" height="92" rx="13" />
-        <rect x="64" y="124" width="37" height="43" rx="6" />
-        <path d="M52 78c19-20 50-20 69 0M62 89c14-14 35-14 49 0M75 99c7-7 16-7 23 0" />
-        <circle cx="86" cy="109" r="4" fill="currentColor" stroke="none" />
-        <path d="M145 205c-4-16 4-29 18-37 18-10 39 3 39 23 0 6-2 11-5 16h-45c-3-1-5-1-7-2Z" />
-        <line x1="155" y1="218" x2="192" y2="218" />
-        <path d="M224 173c4-17 18-29 35-29 18 0 33 14 36 32 12 0 22 9 22 21 0 12-10 21-23 21h-67c-13 0-23-10-23-22 0-11 8-20 20-23Z" />
-        <rect x="228" y="94" width="49" height="79" rx="18" />
-        <circle cx="252" cy="117" r="7" />
-        <circle cx="242" cy="144" r="3" fill="currentColor" stroke="none" />
-        <circle cx="253" cy="144" r="3" fill="currentColor" stroke="none" />
-        <circle cx="264" cy="144" r="3" fill="currentColor" stroke="none" />
-        <circle cx="247" cy="155" r="3" fill="currentColor" stroke="none" />
-        <circle cx="259" cy="155" r="3" fill="currentColor" stroke="none" />
-        <line className="no-cloud-x" x1="35" y1="25" x2="290" y2="225" />
-        <line className="no-cloud-x" x1="290" y1="25" x2="35" y2="225" />
-      </g>
-    </svg>
-  )
-}
-
-function Nav() {
-  return (
-    <header className="nav-wrap">
-      <nav className="nav shell">
-        <a href="#top" className="brand" aria-label="theBetterKey home">thebetterkey</a>
-        <div className="nav-links">
-          <a href="#how">How it works</a>
-          <a href="#build">Building</a>
-          <a className="nav-cta" href="#waitlist">Join waitlist <ArrowRight size={14} strokeWidth={1.8}/></a>
-        </div>
-      </nav>
-    </header>
-  )
-}
-
-function LockDemo() {
-  const [locked, setLocked] = useState(true)
-  const status = locked ? 'Locked' : 'Unlocked'
-
-  return (
-    <div className={`compact-demo ${locked ? 'is-locked' : 'is-unlocked'}`}>
-      <div className="compact-demo-copy">
-        <span className="eyebrow">TRY IT</span>
-        <h3>Click the button on the key.</h3>
-        <p>Watch the deadbolt turn.</p>
-      </div>
-
-      <div className="compact-key-zone">
-        <span className="compact-object-label">YOUR KEY</span>
-        <button className="demo-key-hit" onClick={() => setLocked(v => !v)} aria-label={locked ? 'Unlock with BetterKey' : 'Lock with BetterKey'}>
-          <img src={betterKeyKey} alt="BetterKey key with built-in button" />
-        </button>
-        <span className="click-nudge">CLICK THE BUTTON ↑</span>
-      </div>
-
-      <div className="compact-motion" aria-hidden="true">
-        <span />
-        <i />
-        <span />
-      </div>
-
-      <div className="compact-lock-zone">
-        <span className="compact-object-label">YOUR DEADBOLT</span>
-        <div className="compact-device-shell">
-          <span className="compact-device-logo">thebetterkey</span>
-          <div className="compact-device-state"><i /> {status}</div>
-        </div>
-        <div className="bolt-status" aria-hidden="true">
-          <span className="bolt-track"><i /></span>
-          <span className="bolt-copy">{locked ? 'bolt extended' : 'bolt retracted'}</span>
-        </div>
-      </div>
-    </div>
-  )
-}
-
-function Hero() {
-  return (
-    <section className="hero shell" id="top">
-      <h1 className="display hero-title reveal">
-        Your front door<br/>should work<br/><em>like your car.</em>
-      </h1>
-
-      <div className="hero-sub reveal reveal-delay-1">
-        <p>A button on your key and a small motor on the deadbolt you already have. Press it on the way to the door. No phone, no Wi&#8209;Fi, no subscription, and your regular key still works.</p>
-        <div className="hero-actions">
-          <a className="hero-cta" href="#waitlist">Join the waitlist <ArrowRight size={16} strokeWidth={1.8}/></a>
-          <a href="#why" className="text-link">Why it matters <ArrowDown size={16}/></a>
-        </div>
-      </div>
-
-      <LockDemo />
-    </section>
-  )
-}
-
-function WhyBetterKey() {
-  return (
-    <section className="why-better shell" id="why">
-      <div className="why-intro">
-        <span className="eyebrow">WHY BETTERKEY</span>
-        <div className="why-intro-main">
-          <h2 className="why-title">Your key isn’t broken.<br/><em>We made the keyway optional.</em></h2>
-          <p>BetterKey keeps the physical key you already trust and adds another way in: press the button while you are approaching, then open the door when you get there.</p>
-        </div>
-      </div>
-      <div className="approach-panel">
-        <span className="eyebrow light">THE DIFFERENCE</span>
-        <div className="approach-message"><span>Unlock on the way.</span><strong>Not at the door.</strong></div>
-        <div className="approach-flow"><span>Approaching</span><i>→</i><span className="approach-accent">Press</span><i>→</i><span>Open</span></div>
-        <p>Your physical key still works exactly like a physical key.</p>
-      </div>
-      <div className="value-split">
-        <article className="value-case"><span className="eyebrow">FOR MOST PEOPLE</span><h3>A little easier.<br/><em>Every single day.</em></h3><p>Not life-changing. Just nicer. Press while you are walking up, and when you reach the door, it is already unlocked.</p></article>
-        <article className="value-case"><span className="eyebrow">FOR SOME PEOPLE</span><h3>That same small change<br/><em>can mean a lot more.</em></h3><p>For anyone who finds gripping or twisting a key difficult, pressing a button can make everyday entry meaningfully easier.</p></article>
-      </div>
-      <div className="situational-note"><span className="eyebrow">AND SOMETIMES</span><p><strong>A button is simply easier.</strong> In the dark, in the cold, with gloves on, or in moments where a keyway asks for more precision than a press.</p></div>
-    </section>
-  )
-}
-
-function AntiSmartLock() {
-  return (
-    <section className="anti-smart">
-      <div className="shell anti-smart-inner">
-        <div className="anti-smart-kicker">
-          <span className="eyebrow light">THE OTHER REASON</span>
-          <p>We wanted one useful smart-lock behavior. Not another smart-home appliance.</p>
-        </div>
-
-        <h2>Your front door<br/><em>doesn’t need a login.</em></h2>
-
-        <div className="anti-smart-claims" aria-label="BetterKey requires no app, account, Wi-Fi, cloud, or subscription">
-          <span>NO APP</span>
-          <span>NO ACCOUNT</span>
-          <span>NO WI-FI</span>
-          <span>NO CLOUD</span>
-          <span className="anti-subscription">NO SUBSCRIPTION</span>
-        </div>
-
-        <div className="anti-smart-bottom">
-          <p>Some smart-lock ecosystems put advanced access or management features behind paid plans. BetterKey is designed around dedicated local entry instead.</p>
-          <div className="monthly-bill-punch">
-            <span className="eyebrow light">OUR RULE</span>
-            <strong>Unlocking your own front door should not become a monthly bill.</strong>
-          </div>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-const pillars = [
-  { image: betterKeyKey, imageClass: 'pillar-key', index: '01', title: 'Dedicated button', copy: 'The button lives right on the key you already carry. Press while you are approaching the door.' },
-  { image: deadboltImg, imageClass: 'pillar-deadbolt', index: '02', title: 'Keeps your deadbolt', copy: 'Designed around the lock you already use, rather than replacing your whole front-door routine.' },
-  { graphic: 'no-cloud', index: '03', title: 'Not another cloud lock', copy: 'Core access should not depend on your phone, Wi-Fi, voice assistant, or a cloud connection.' },
-]
-
-function HowItWorks() {
-  return (
-    <section className="section shell" id="how">
-      <div className="section-head"><span className="eyebrow">HOW IT WORKS</span><h2 className="section-title">A button, a motor,<br/>and the lock you already have.</h2></div>
-      <div className="pillars">
-        {pillars.map(({image, imageClass, graphic, index, title, copy}) => <article className="pillar" key={index}><div className="pillar-top"><span>{index}</span></div><div className="pillar-visual">{graphic === 'no-cloud' ? <NoCloudGraphic /> : <img src={image} alt="" className={imageClass} aria-hidden="true" />}</div><div><h3>{title}</h3><p>{copy}</p></div></article>)}
-      </div>
-    </section>
-  )
-}
-
-function Manifesto() {
-  return <section className="manifesto"><div className="shell manifesto-inner"><span className="eyebrow light">WHY</span><p className="manifesto-copy">Opening your home should be <span>boring.</span><br/>Fast. Physical. Reliable.<br/><i>One press and you’re in.</i></p></div></section>
-}
 
 const BUILD_LOG_URL = 'https://ahsonengineers.com/projects/betterkey/'
 
@@ -222,64 +43,197 @@ const buildSteps = [
     full: './build/betterkey-cad-1440.jpg',
     srcSet: './build/betterkey-cad-800.jpg 800w, ./build/betterkey-cad-1440.jpg 1440w',
     alt: 'CAD model of the V4A3 BetterKey enclosure with two cylindrical batteries under a sliding lid',
-    label: '04 · Now · V4A3',
+    label: '04 · V4A3',
     title: 'One tidy enclosure.',
-    copy: 'Two CR123A cells under a sliding lid, a removable motor housing and a cover for the electronics. In CAD now, and being printed and tested next.',
+    copy: 'Two CR123A cells under a sliding lid, a removable motor housing and a cover for the electronics. V6 is in CAD now.',
   },
 ]
 
-function BuildStory() {
+
+function Shot({ media, alt, eager, tall }) {
+  if (media.video) {
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    return <video className="shot" src={media.video} poster={media.image} autoPlay={!still} muted loop playsInline aria-label={alt} />
+  }
+  return <picture>{tall && <source media="(max-width: 640px)" srcSet={tall} />}<img className="shot" src={media.image} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" fetchPriority={eager ? 'high' : 'auto'} /></picture>
+}
+
+function Nav() {
+  return (
+    <header className="nav">
+      <a href="#top" className="brand" aria-label="theBetterKey home">thebetterkey</a>
+      <nav aria-label="Main">
+        <a className="nav-link" href="#how">How it works</a>
+        <a className="nav-link" href="#build">The build</a>
+        <a className="pill" href="#waitlist">Join waitlist</a>
+      </nav>
+    </header>
+  )
+}
+
+function DoorDemo() {
+  const [locked, setLocked] = useState(true)
+  return (
+    <div className={`door-demo ${locked ? '' : 'is-open'}`}>
+      <DoorArt />
+      <button type="button" className="key-hit" onClick={() => setLocked((v) => !v)} aria-label={locked ? 'Press the key to unlock' : 'Press the key to lock'}><KeyArt /></button>
+      <span className="press-hint">Press the button</span>
+      <span className="lock-state" role="status">{locked ? 'Locked' : 'Unlocked'}</span>
+    </div>
+  )
+}
+
+function HeroCopy() {
+  return (
+    <div className="hero-copy">
+      <h1>Your front door should work like your car.</h1>
+      <p>A button on your key. A small motor on the deadbolt you already have. Press it on the way to the door.</p>
+      <div className="actions">
+        <a className="pill pill-light" href="#waitlist">Join the waitlist</a>
+        <a className="pill pill-ghost" href="#how">How it works</a>
+      </div>
+    </div>
+  )
+}
+
+function Hero() {
+  const media = shot('hero')
+  if (!media) return <section className="hero" id="top"><HeroCopy /><DoorDemo /></section>
+  return (
+    <>
+      <section className="hero hero-photo" id="top">
+        <Shot media={media} tall={shot('hero-tall')?.image} eager alt="Concept image of the white BetterKey unit mounted over a deadbolt on the inside of a charcoal front door, with the trim cut back to show the deadbolt sitting in the wooden frame" />
+        <HeroCopy />
+        <small className="concept">Concept image</small>
+      </section>
+      <section className="hero try-it"><div className="hero-copy"><h2>Go on, <em>press it.</em></h2><p>One press turns the deadbolt. Press again to lock.</p></div><DoorDemo /></section>
+    </>
+  )
+}
+
+const manual = [
+  { slot: 'manual-key', title: 'Outside, use the key', copy: 'It still goes in and turns like it always has. The box stays still.', alt: 'Concept image of a door seen edge-on: a leather-covered key entering the deadbolt from the porch side, with the white BetterKey unit on the indoor side' },
+  { slot: 'manual-turn', title: 'Inside, turn the box', copy: 'Spin the whole thing a quarter turn by hand.', alt: 'Concept image of a hand turning the white BetterKey unit on its square base, inside a charcoal front door' },
+]
+
+function Manual() {
+  return (
+    <section className="manual" id="manual">
+      <div><h2>Or do it <em>by hand.</em></h2><p>The button is a shortcut. Manual control never goes away.</p></div>
+      {manual.map(({ slot, title, copy, alt }) => (
+        <figure key={slot}>
+          <div className="manual-media"><Shot media={shot(slot)} alt={alt} /></div>
+          <figcaption><h3>{title}</h3><p>{copy}</p></figcaption>
+        </figure>
+      ))}
+      <small>Concept images</small>
+    </section>
+  )
+}
+
+const tiles = [
+  { slot: 'deadbolt', title: 'Keep your deadbolt', copy: 'The unit mounts on the inside and turns the lock you already have.', alt: 'A brushed nickel deadbolt on a painted door', art: <img className="crop-lock" src={deadboltPhoto} alt="" /> },
+  { slot: 'key', title: 'Keep your key', copy: 'The button lives on the key you carry. The key itself still works like a key.', alt: 'A house key in a tan leather cover with a round button', art: <KeyArt /> },
+  { slot: 'batteries', title: 'Keep it simple', copy: 'Two CR123A batteries under a sliding lid. That is the power system.', alt: 'The BetterKey unit with its lid slid open, showing two batteries', art: <BatteryArt /> },
+]
+
+function HowItWorks() {
+  return (
+    <section className="band" id="how">
+      <h2>Unlock on the way. <em>Not at the door.</em></h2>
+      <p className="lede">Press while you are walking up. By the time you reach the handle, it is already open.</p>
+      <div className="tiles">
+        {tiles.map(({ slot, title, copy, alt, art }) => {
+          const media = shot(slot)
+          return (
+            <article key={slot}>
+              <div className={`tile-media tile-${slot}`}>{media ? <Shot media={media} alt={alt} /> : art}</div>
+              <h3>{title}</h3><p>{copy}</p>
+            </article>
+          )
+        })}
+      </div>
+    </section>
+  )
+}
+
+const moments = [
+  { slot: 'hands-full', title: 'Hands full', copy: 'Groceries in both arms, one thumb free.' },
+  { slot: 'after-dark', title: 'After dark', copy: 'No hunting for the keyhole by phone light.' },
+  { slot: 'gloves-on', title: 'Gloves on', copy: 'A press works when fingertips don’t.' },
+  { slot: 'stiff-hands', title: 'Stiff hands', copy: 'For anyone who finds gripping and twisting a key hard, this is the big one.' },
+  { slot: 'pouring-rain', title: 'Pouring rain', copy: 'Walk straight in instead of standing in it.' },
+]
+
+function Moments() {
+  const rail = useRef(null)
+  const move = (dir) => rail.current.scrollBy({ left: dir * (rail.current.firstChild.offsetWidth + 16) })
+  return (
+    <section className="moments">
+      <div className="moments-head">
+        <h2>A little easier, <em>every single day.</em></h2>
+        <div className="arrows">
+          <button type="button" onClick={() => move(-1)} aria-label="Previous moments"><ArrowLeft size={20} /></button>
+          <button type="button" onClick={() => move(1)} aria-label="More moments"><ArrowRight size={20} /></button>
+        </div>
+      </div>
+      <ul ref={rail} className="rail" tabIndex={0} aria-label="Everyday moments">
+        {moments.map(({ slot, title, copy }) => {
+          const media = shot(slot)
+          return <li key={slot} className={`moment ${slot} ${media ? 'has-shot' : ''}`}>{media && <Shot media={media} alt="" />}<div><h3>{title}</h3><p>{copy}</p></div></li>
+        })}
+      </ul>
+    </section>
+  )
+}
+
+function Without() {
+  return (
+    <section className="without">
+      <h2>Your front door doesn’t need a login.</h2>
+      <ul>{['App', 'Account', 'Wi-Fi', 'Cloud', 'Subscription'].map((x) => <li key={x}><s>{x}</s></li>)}</ul>
+      <p>Unlocking your own front door should not become a monthly bill.</p>
+    </section>
+  )
+}
+
+const facts = [
+  ['Works with', 'The deadbolt already on your door'],
+  ['Power', 'Two CR123A batteries'],
+  ['Your physical key', 'Still works'],
+  ['Current version', 'V6, in CAD now'],
+  ['Price and ship date', 'Not set yet. The waitlist hears first.'],
+]
+
+function Build() {
   const dialogRef = useRef(null)
   const [zoomed, setZoomed] = useState(null)
-
   useEffect(() => {
     const dialog = dialogRef.current
-    if (!dialog) return
     if (zoomed && !dialog.open) dialog.showModal()
     if (!zoomed && dialog.open) dialog.close()
   }, [zoomed])
-
   return (
-    <section className="section shell proof" id="build">
-      <div className="proof-head">
-        <div>
-          <span className="eyebrow">BUILDING IN PUBLIC</span>
-          <h2 className="section-title">Not a render.<br/>A product in progress.</h2>
-        </div>
-        <div className="proof-intro">
-          <p>theBetterKey is being designed, printed, wired, broken, rebuilt and tested in public. These are real prototypes off the bench, not launch photos.</p>
-          <div className="proof-links">
-            <a href="https://instagram.com/ahsonmade" target="_blank" rel="noreferrer" className="outline-link">Follow the build <ArrowRight size={15}/></a>
-            <a href={BUILD_LOG_URL} target="_blank" rel="noreferrer" className="text-link">Full build log <ArrowUpRight size={15}/></a>
-          </div>
-        </div>
+    <section className="band" id="build">
+      <h2>Real prototypes. <em>Real bench.</em></h2>
+      <p className="lede">theBetterKey is being designed, printed, broken and rebuilt in public. Everything in this section is a photo, video or CAD screen from the actual build.</p>
+      <div className="actions">
+        <a className="pill" href="https://instagram.com/ahsonmade" target="_blank" rel="noreferrer">Follow the build</a>
+        <a className="more" href={BUILD_LOG_URL} target="_blank" rel="noreferrer">Full build log <ArrowUpRight size={17} /></a>
       </div>
-
-      <ol className="proof-grid">
+      <ol className="steps">
         {buildSteps.map((step) => (
-          <li className={`proof-tile proof-tile--${step.key}`} key={step.key}>
-            <div className="proof-media">
-              {step.video ? (
-                <video controls playsInline preload="none" poster={step.video.poster} aria-label={step.alt}>
-                  <source src={step.video.src} type="video/mp4" />
-                </video>
-              ) : (
-                <button type="button" className="proof-zoom" onClick={() => setZoomed(step)} aria-label={`Enlarge photo: ${step.title}`}>
-                  <img src={step.src} srcSet={step.srcSet} sizes={step.key === 'v1-v4' ? '(max-width: 900px) 100vw, 64vw' : '(max-width: 900px) 100vw, (max-width: 1100px) 64vw, 31vw'} alt={step.alt} loading="lazy" decoding="async" />
-                </button>
-              )}
-            </div>
-            <div className="proof-caption">
-              <span className="mono-label">{step.label}</span>
-              <h3>{step.title}</h3>
-              <p>{step.copy}</p>
-            </div>
+          <li key={step.key} className={`step-${step.key}`}>
+            {step.video
+              ? <video controls playsInline preload="none" poster={step.video.poster} aria-label={step.alt}><source src={step.video.src} type="video/mp4" /></video>
+              : <button type="button" onClick={() => setZoomed(step)} aria-label={`Enlarge photo: ${step.title}`}><img src={step.src} srcSet={step.srcSet} sizes="(max-width: 800px) 100vw, 60vw" alt={step.alt} loading="lazy" decoding="async" /></button>}
+            <h3>{step.title}</h3><p>{step.copy}</p>
           </li>
         ))}
       </ol>
-
+      <dl className="facts">{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       <dialog
-        className="proof-lightbox"
+        className="lightbox"
         ref={dialogRef}
         onClose={() => setZoomed(null)}
         onClick={(e) => { if (e.target === e.currentTarget) setZoomed(null) }}
@@ -287,10 +241,10 @@ function BuildStory() {
         {zoomed && (
           <figure>
             <img src={zoomed.full} alt={zoomed.alt} />
-            <figcaption><span className="mono-label">{zoomed.label}</span> {zoomed.title}</figcaption>
+            <figcaption><span>{zoomed.label}</span> {zoomed.title}</figcaption>
           </figure>
         )}
-        <button type="button" className="proof-lightbox-close" onClick={() => setZoomed(null)} aria-label="Close photo"><X size={20}/></button>
+        <button type="button" className="lightbox-close" onClick={() => setZoomed(null)} aria-label="Close photo"><X size={20}/></button>
       </dialog>
     </section>
   )
@@ -310,14 +264,23 @@ function Waitlist() {
       : 'The sign-up form opened in a new tab. Enter your email there to finish.')
   }
   return (
-    <section className="waitlist" id="waitlist"><div className="shell waitlist-inner"><div><span className="eyebrow light">EARLY ACCESS</span><h2>Be first<br/>through the door.</h2></div><div className="waitlist-right"><p>Join the list for prototype updates, early testing, and first access when theBetterKey is ready.</p><form onSubmit={handleSubmit}><label className="sr-only" htmlFor="email">Email address</label><input id="email" type="email" required value={email} onChange={e => setEmail(e.target.value)} placeholder="you@email.com"/><button type="submit">Join the waitlist <ArrowUpRight size={17}/></button></form><p className="waitlist-status" aria-live="polite">{status}</p><small>Opens a short sign-up form in a new tab.</small></div></div></section>
+    <section className="waitlist" id="waitlist">
+      <h2>Be first through the door.</h2>
+      <p>Prototype updates, early testing, and first access when theBetterKey is ready.</p>
+      <form onSubmit={handleSubmit}>
+        <label className="sr-only" htmlFor="email">Email address</label>
+        <input id="email" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@email.com" />
+        <button type="submit" className="pill pill-light">Join the waitlist</button>
+      </form>
+      <p className="note" aria-live="polite">{status || 'Opens a short sign-up form in a new tab.'}</p>
+    </section>
   )
 }
 
 function Footer() {
-  return <footer className="footer"><div className="shell footer-inner"><a href="#top" className="brand footer-brand">thebetterkey</a><div className="footer-meta"><span>Built in Santa Cruz, CA</span><a href="https://instagram.com/ahsonmade" target="_blank" rel="noreferrer">Instagram</a><span>© {new Date().getFullYear()}</span></div></div></footer>
+  return <footer><a href="#top" className="brand">thebetterkey</a><span>Built in Santa Cruz, CA</span><a href="https://instagram.com/ahsonmade" target="_blank" rel="noreferrer">Instagram</a><span>© {new Date().getFullYear()}</span></footer>
 }
 
 export default function App() {
-  return <><Nav/><main><Hero/><WhyBetterKey/><AntiSmartLock/><HowItWorks/><Manifesto/><BuildStory/><Waitlist/></main><Footer/></>
+  return <><Nav /><main><Hero /><Manual /><HowItWorks /><Moments /><Without /><Build /><Waitlist /></main><Footer /></>
 }
