@@ -1,7 +1,10 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import deadboltPhoto from './assets/deadbolt-extended.png'
-import { BatteryArt, DoorArt, KeyArt } from './Drawings.jsx'
+import keyPhoto from './assets/key-photo.webp'
+import boltPhoto from './assets/lock-bolt.webp'
+import pocketPhoto from './assets/lock-pocket.webp'
+import { BatteryArt } from './Drawings.jsx'
 import { shot } from './shots.js'
 
 const WAITLIST_URL = 'https://forms.gle/jDQy3swL2g5gwGGq8'
@@ -71,15 +74,25 @@ function Nav() {
   )
 }
 
-function DoorDemo() {
+// The bolt is cut from the hero photo and slides over a matching photo of the empty pocket.
+function LockScene() {
   const [locked, setLocked] = useState(true)
   return (
-    <div className={`door-demo ${locked ? '' : 'is-open'}`}>
-      <DoorArt />
-      <button type="button" className="key-hit" onClick={() => setLocked((v) => !v)} aria-label={locked ? 'Press the key to unlock' : 'Press the key to lock'}><KeyArt /></button>
-      <span className="press-hint">Press the button</span>
-      <span className="lock-state" role="status">{locked ? 'Locked' : 'Unlocked'}</span>
-    </div>
+    <section className="try-it" id="try">
+      <div className={`lock-scene ${locked ? '' : 'is-open'}`}>
+        <div className="lock-photo" aria-hidden="true">
+          <img src={shot('hero').image} alt="" />
+          <img className="lock-pocket" src={pocketPhoto} alt="" />
+          <span className="lock-window"><img className="lock-bolt" src={boltPhoto} alt="" /></span>
+        </div>
+        <div className="lock-copy"><h2>Go on, <em>press it.</em></h2><p>One press turns the deadbolt. Press again to lock.</p></div>
+        <span className="lock-state" role="status">{locked ? 'Locked' : 'Unlocked'}</span>
+        <button type="button" className="lock-key" onClick={() => setLocked((v) => !v)} aria-label={locked ? 'Press the key to unlock' : 'Press the key to lock'}>
+          <img src={keyPhoto} alt="" /><span className="lock-press" />
+        </button>
+        <small>Concept image</small>
+      </div>
+    </section>
   )
 }
 
@@ -97,17 +110,12 @@ function HeroCopy() {
 }
 
 function Hero() {
-  const media = shot('hero')
-  if (!media) return <section className="hero" id="top"><HeroCopy /><DoorDemo /></section>
   return (
-    <>
-      <section className="hero hero-photo" id="top">
-        <Shot media={media} tall={shot('hero-tall')?.image} eager alt="Concept image of the white BetterKey unit mounted over a deadbolt on the inside of a charcoal front door, with the trim cut back to show the deadbolt sitting in the wooden frame" />
-        <HeroCopy />
-        <small className="concept">Concept image</small>
-      </section>
-      <section className="hero try-it"><div className="hero-copy"><h2>Go on, <em>press it.</em></h2><p>One press turns the deadbolt. Press again to lock.</p></div><DoorDemo /></section>
-    </>
+    <section className="hero hero-photo" id="top">
+      <Shot media={shot('hero')} tall={shot('hero-tall').image} eager alt="Concept image of the white BetterKey unit mounted over a deadbolt on the inside of a charcoal front door, with the trim cut back to show the deadbolt sitting in the wooden frame" />
+      <HeroCopy />
+      <small className="concept">Concept image</small>
+    </section>
   )
 }
 
@@ -133,7 +141,7 @@ function Manual() {
 
 const tiles = [
   { slot: 'deadbolt', title: 'Keep your deadbolt', copy: 'The unit mounts on the inside and turns the lock you already have.', alt: 'A brushed nickel deadbolt on a painted door', art: <img className="crop-lock" src={deadboltPhoto} alt="" /> },
-  { slot: 'key', title: 'Keep your key', copy: 'The button lives on the key you carry. The key itself still works like a key.', alt: 'A house key in a tan leather cover with a round button', art: <KeyArt /> },
+  { slot: 'key', title: 'Keep your key', copy: 'The button lives on the key you carry. The key itself still works like a key.', alt: 'A house key in a tan leather cover with a round button', art: <img className="tile-key-photo" src={keyPhoto} alt="" /> },
   { slot: 'batteries', title: 'Keep it simple', copy: 'Two CR123A batteries under a sliding lid. That is the power system.', alt: 'The BetterKey unit with its lid slid open, showing two batteries', art: <BatteryArt /> },
 ]
 
@@ -282,5 +290,5 @@ function Footer() {
 }
 
 export default function App() {
-  return <><Nav /><main><Hero /><Manual /><HowItWorks /><Moments /><Without /><Build /><Waitlist /></main><Footer /></>
+  return <><Nav /><main><Hero /><LockScene /><Manual /><HowItWorks /><Moments /><Without /><Build /><Waitlist /></main><Footer /></>
 }
