@@ -40,7 +40,7 @@ small { font-size: 14px; }
 .demo-panel { position: absolute; left: var(--edge); top: 0; bottom: 0; width: 27%; display: flex; flex-direction: column; justify-content: center; }
 .demo-panel p { margin-top: 14px; max-width: 24em; font-size: clamp(16px, 1.35vw, 20px); line-height: 1.42; }
 .demo > small { position: absolute; left: var(--edge); bottom: 18px; }
-.fob { position: relative; width: clamp(150px, 15vw, 230px); margin-top: 2.4vw; } .fob img { width: 100%; filter: drop-shadow(-8px 14px 12px rgb(0 0 0 / .5)); }
+.fob { position: relative; width: clamp(150px, 15vw, 230px); margin-top: 2.4vw; } .fob img + img { position: absolute; inset: 0; } .fob img { width: 100%; filter: drop-shadow(-8px 14px 12px rgb(0 0 0 / .5)); }
 .fob button { position: absolute; left: 27.8%; width: 41.4%; height: 12%; padding: 0; border: 0; border-radius: 8px; background: none; color: #fff; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .fob button::after { content: ''; position: absolute; left: 100%; top: 50%; width: 85%; height: 1.5px; background: #fff; }
 .fob button span { position: absolute; left: 198%; top: 50%; transform: translateY(-50%); font-size: 18px; font-weight: 600; } .fob button:hover span { text-decoration: underline; text-underline-offset: 4px; }
@@ -95,9 +95,9 @@ footer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; pad
   .status { grid-template-columns: minmax(0, 1fr); gap: 20px; } .status .actions { grid-column: 1; margin-top: 8px; }
   .manual-head, .inside-head { grid-template-columns: minmax(0, 1fr); gap: 12px; }
 }
-@media (max-width: 700px) {
+@media (max-width: 900px) {
   .hero { align-items: flex-start; min-height: max(700px, calc(100svh - 68px)); } .hero picture img { object-position: 100% 100%; } .hero-copy { max-width: none; padding: 34px var(--edge) 0; } .hero h1 { font-size: clamp(42px, 12.5vw, 60px); } .hero-copy p { margin-top: 16px; } .hero .actions { margin-top: 22px; } .hero .pill { padding: 0 19px; }
-  .proof { grid-template-columns: minmax(0, 1fr); gap: 32px; } .proof video { justify-self: stretch; width: 100%; } .proof div { order: -1; }
+  .proof { grid-template-columns: minmax(0, 1fr); gap: 32px; } .proof video { justify-self: start; width: min(100%, 460px); } .proof div { order: -1; }
   .demo-scene { width: 190%; height: 86vw; aspect-ratio: auto; margin-left: -62%; overflow: hidden; } .demo-bolt { top: calc(1.1875 * 37.7vw); height: calc(1.1875 * 11.4vw); } .demo-state { left: 65.5%; top: 72%; }
   .demo-panel { position: static; width: auto; padding: 32px var(--edge) 12px; } .demo-panel p { font-size: 18px; } .fob { width: 200px; margin: 26px 0 0 4%; } .demo > small { position: static; display: block; padding: 0 var(--edge) 28px; }
   .manual { grid-template-columns: minmax(0, 1fr); }

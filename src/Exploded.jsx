@@ -21,12 +21,12 @@ export default function Exploded() {
   const canvas = useRef(null)
   const drawing = useRef(null)
   const [labels, setLabels] = useState(false)
-  const [tall, setTall] = useState(() => window.matchMedia('(max-width: 700px)').matches)
+  const [tall, setTall] = useState(() => window.matchMedia('(max-width: 900px)').matches)
   const [still] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   const lay = tall ? 'tall' : 'wide'
 
   useEffect(() => {
-    const mq = window.matchMedia('(max-width: 700px)')
+    const mq = window.matchMedia('(max-width: 900px)')
     const change = () => setTall(mq.matches)
     mq.addEventListener('change', change)
     return () => mq.removeEventListener('change', change)

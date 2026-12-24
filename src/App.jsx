@@ -25,7 +25,7 @@ function Hero() {
   return (
     <section className="hero" id="top">
       <picture>
-        <source media="(max-width: 700px)" srcSet="./render/hero-tall-720.webp 720w, ./render/hero-tall-1080.webp 1080w" sizes="100vw" />
+        <source media="(max-width: 900px)" srcSet="./render/hero-tall-720.webp 720w, ./render/hero-tall-1080.webp 1080w" sizes="100vw" />
         <img src="./render/hero-2400.webp" srcSet="./render/hero-1400.webp 1400w, ./render/hero-2400.webp 2400w" sizes="100vw" width="2400" height="1350" fetchPriority="high" alt="The white BetterKey unit mounted over the deadbolt on the inside of a charcoal front door. A house key wearing the BetterKey fob, with one orange and one black button, hangs from the handle." />
       </picture>
       <div className="hero-copy">
@@ -77,7 +77,7 @@ function Demo() {
   return (
     <section className="demo" id="try">
       <div className="demo-scene">
-        <img className="demo-door" src="./render/door-1600.webp" srcSet="./render/door-1000.webp 1000w, ./render/door-1600.webp 1600w" sizes="(max-width: 700px) 190vw, 100vw" width="1600" height="1000" loading="lazy" alt="An open charcoal door seen from inside. The BetterKey unit sits above the handle and the deadbolt sticks out of the door edge." />
+        <img className="demo-door" src="./render/door-1600.webp" srcSet="./render/door-1000.webp 1000w, ./render/door-1600.webp 1600w" sizes="(max-width: 900px) 190vw, 100vw" width="1600" height="1000" loading="lazy" alt="An open charcoal door seen from inside. The BetterKey unit sits above the handle and the deadbolt sticks out of the door edge." />
         <div className="demo-bolt" aria-hidden="true">
           {BOLT.map((n, i) => <img key={n} src={`./render/bolt-${i}.webp`} alt="" loading="lazy" style={{ opacity: i === frame ? 1 : 0 }} />)}
         </div>
@@ -87,7 +87,7 @@ function Demo() {
         <h2>Go on, press it.</h2>
         <p>Orange unlocks. Black locks. The motor does the turning, so there is nothing to grip or twist.</p>
         <div className="fob">
-          <img src={`./render/fob-${pressed === 'unlock' ? 1 : pressed === 'lock' ? 2 : 0}.webp`} width="560" height="1120" alt="" />
+          {[null, 'unlock', 'lock'].map((s, i) => <img key={i} src={`./render/fob-${i}.webp`} width="560" height="1120" alt="" loading={i ? 'lazy' : 'eager'} style={{ opacity: s === pressed ? 1 : 0 }} />)}
           <button type="button" className="fob-unlock" aria-pressed={!locked} onClick={() => press('unlock')}><span>Unlock</span></button>
           <button type="button" className="fob-lock" aria-pressed={locked} onClick={() => press('lock')}><span>Lock</span></button>
         </div>
