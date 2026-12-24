@@ -3,19 +3,19 @@ import { useEffect, useRef, useState } from 'react'
 const FRAMES = 24
 // x, y: where the part sits in the last frame, in percent of the picture. up: label goes above the part.
 const parts = [
-  { name: 'Door mount', note: 'Stays on the door', wide: [14.7, 64.8], tall: [70.4, 90] },
-  { name: 'Adapter', note: 'Turns your deadbolt', wide: [24.4, 40.1], up: true, line: 24, tall: [53.3, 78.6] },
-  { name: 'Housing', note: 'The box you can turn by hand', wide: [35, 74.5], tall: [73.1, 66] },
-  { name: 'Gear motor', note: 'Does the turning', wide: [48.3, 69.8], line: 12, tall: [53.4, 54.6] },
-  { name: 'Circuit board', note: 'Listens for your key', wide: [53, 29.4], up: true, tall: [69.8, 47] },
-  { name: 'Battery holders', wide: [60, 78.3], tall: [63.4, 39] },
-  { name: 'Two CR123A cells', note: 'Off-the-shelf batteries', wide: [68.5, 46.9], up: true, tall: [61.9, 30.5] },
-  { name: 'Inner cover', note: 'Keeps fingers off the board', wide: [76.5, 84.6], tall: [72.5, 21] },
-  { name: 'Sliding lid', wide: [90, 31.2], up: true, tall: [74.9, 8] },
+  { name: 'Door mount', note: 'Stays on the door', wide: [16.1, 66.9], tall: [68, 87] },
+  { name: 'Adapter', note: 'Turns your deadbolt', wide: [25, 43.2], up: true, line: 24, tall: [52.1, 77] },
+  { name: 'Housing', note: 'The box you can turn by hand', wide: [35.8, 76.2], tall: [70.4, 67] },
+  { name: 'Gear motor', note: 'Does the turning', wide: [48.8, 71.7], line: 12, tall: [52.2, 56] },
+  { name: 'Circuit board', note: 'Listens for your key', wide: [53, 33.1], up: true, tall: [67.3, 48.8] },
+  { name: 'Battery holders', wide: [60.8, 80], tall: [61.4, 42] },
+  { name: 'Two CR123A cells', note: 'Off-the-shelf batteries', wide: [68, 49.9], up: true, tall: [60, 33.5] },
+  { name: 'Inner cover', note: 'Keeps fingers off the board', wide: [75, 85.9], tall: [69.7, 25] },
+  { name: 'Sliding lid', note: 'Slides up to reach the batteries', wide: [88.8, 70.5], tall: [80, 10] },
 ]
 const clamp = (v) => Math.min(1, Math.max(0, v))
 
-// Scroll position drives three steps: the CAD drawing, the same view as a render, then the parts pulled apart.
+// Scroll position drives three steps: the CAD drawing, the same view as a render, then the lid slides up and the parts pull apart.
 export default function Exploded() {
   const section = useRef(null)
   const canvas = useRef(null)
@@ -37,14 +37,14 @@ export default function Exploded() {
     const images = []
     let raf = 0
     let last = -1
-    const src = (i) => `./render/${lay}-${String(i).padStart(2, '0')}.webp`
+    const src = (i) => `./render/${lay}-${String(i).padStart(2, '0')}.webp?v=2`
     const draw = () => {
       raf = 0
       const box = section.current.getBoundingClientRect()
       const p = clamp(-box.top / (box.height - window.innerHeight))
       drawing.current.style.clipPath = `inset(0 0 0 ${clamp((p - 0.04) / 0.2) * 100}%)`
-      setLabels(p > 0.78)
-      const want = Math.round(clamp((p - 0.28) / 0.48) * (FRAMES - 1))
+      setLabels(p > 0.8)
+      const want = Math.round(clamp((p - 0.26) / 0.54) * (FRAMES - 1))
       // Until every frame has arrived, show the nearest one that has.
       let i = want
       for (let d = 0; d < FRAMES; d += 1) {
@@ -90,8 +90,8 @@ export default function Exploded() {
         </div>
         <div className={`inside-stage ${labels || still ? 'show-labels' : ''}`}>
           {still
-            ? <img className="inside-frame" src={`./render/${lay}-23.webp`} alt="" loading="lazy" />
-            : <><canvas className="inside-frame" ref={canvas} aria-hidden="true" /><img className="inside-frame inside-drawing" ref={drawing} src={`./render/${lay}-drawing.webp`} alt="" loading="lazy" /></>}
+            ? <img className="inside-frame" src={`./render/${lay}-23.webp?v=2`} alt="" loading="lazy" />
+            : <><canvas className="inside-frame" ref={canvas} aria-hidden="true" /><img className="inside-frame inside-drawing" ref={drawing} src={`./render/${lay}-drawing.webp?v=2`} alt="" loading="lazy" /></>}
           <ul aria-label="Parts, from the door outwards">
             {parts.map((p) => {
               const [x, y] = p[lay]

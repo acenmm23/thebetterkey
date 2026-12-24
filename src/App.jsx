@@ -25,8 +25,8 @@ function Hero() {
   return (
     <section className="hero" id="top">
       <picture>
-        <source media="(max-width: 900px)" srcSet="./render/hero-tall-720.webp 720w, ./render/hero-tall-1080.webp 1080w" sizes="100vw" />
-        <img src="./render/hero-2400.webp" srcSet="./render/hero-1400.webp 1400w, ./render/hero-2400.webp 2400w" sizes="100vw" width="2400" height="1350" fetchPriority="high" alt="The white BetterKey unit mounted over the deadbolt on the inside of a charcoal front door. A house key wearing the BetterKey fob, with one orange and one black button, hangs from the handle." />
+        <source media="(max-width: 900px)" srcSet="./render/hero-tall-720.webp?v=2 720w, ./render/hero-tall-1080.webp?v=2 1080w" sizes="100vw" />
+        <img src="./render/hero-2400.webp?v=2" srcSet="./render/hero-1400.webp?v=2 1400w, ./render/hero-2400.webp?v=2 2400w" sizes="100vw" width="2400" height="1350" fetchPriority="high" alt="The white BetterKey unit mounted over the deadbolt on the inside of a charcoal front door. A house key wearing the BetterKey fob, with one orange and one black button, hangs from the handle. The street outside shows through the window beside the door." />
       </picture>
       <div className="hero-copy">
         <h1><span>Your key.</span> <span>Now with a button.</span></h1>
@@ -58,75 +58,81 @@ function Proof() {
 
 const BOLT = [0, 2, 4, 6, 8, 10, 12]
 
-// The door photo is one still. Only the strip around the bolt changes, one CAD-rendered frame at a time.
+// The door photo shows the bolt pulled in. The bolt itself is a cutout on top, one CAD-rendered frame at a time.
+const STEPS = 12 // a quarter turn, 7.5 degrees at a time
+const BOX = Array.from({ length: 48 }, (_, i) => i)
+const wrap = (n) => ((n % 48) + 48) % 48
+
+// One bolt, two ways to move it. The key's motor moves the bolt and leaves the box still.
+// Turning by hand moves the bolt and the whole box, so the box keeps its own angle.
 function Demo() {
-  const [locked, setLocked] = useState(true)
-  const [frame, setFrame] = useState(0)
+  const [{ pos, box }, setLock] = useState({ pos: 0, box: 0 })
+  const [goal, setGoal] = useState({ to: 0, by: 'motor' })
   const [pressed, setPressed] = useState(null)
-  const target = locked ? 0 : BOLT.length - 1
+  const [touched, setTouched] = useState(false)
   useEffect(() => {
-    if (frame === target) return
-    const id = setTimeout(() => setFrame(reducedMotion() ? target : frame + Math.sign(target - frame)), 65)
+    if (pos === goal.to) return
+    const id = setTimeout(() => setLock((l) => {
+      const step = reducedMotion() ? goal.to - l.pos : Math.sign(goal.to - l.pos)
+      return { pos: l.pos + step, box: goal.by === 'hand' ? l.box + step : l.box }
+    }), goal.by === 'hand' ? 14 : 34)
     return () => clearTimeout(id)
-  }, [frame, target])
+  }, [pos, goal])
   const press = (which) => {
+    setTouched(true)
     setPressed(which)
     setTimeout(() => setPressed(null), 180)
-    setLocked(which === 'lock')
+    setGoal({ to: which === 'lock' ? 0 : STEPS, by: 'motor' })
   }
+  const settle = () => setGoal((g) => g.by === 'hand' ? { to: g.to < STEPS / 2 ? 0 : STEPS, by: 'hand' } : g)
+  const bolt = Math.round(pos / 2)
+  const state = pos === 0 ? 'Locked' : pos === STEPS ? 'Unlocked' : 'Turning'
   return (
-    <section className="demo" id="try">
-      <div className="demo-scene">
-        <img className="demo-door" src="./render/door-1600.webp" srcSet="./render/door-1000.webp 1000w, ./render/door-1600.webp 1600w" sizes="(max-width: 900px) 190vw, 100vw" width="1600" height="1000" loading="lazy" alt="An open charcoal door seen from inside the house, with the front path and street beyond it. The BetterKey unit sits above the handle and the deadbolt sticks out of the door edge." />
-        <div className="demo-bolt" aria-hidden="true">
-          {BOLT.map((n, i) => <img key={n} src={`./render/bolt-${i}.webp`} alt="" loading="lazy" style={{ opacity: i === frame ? 1 : 0 }} />)}
-        </div>
-        <span className="demo-state" role="status">{locked ? 'Locked' : 'Unlocked'}</span>
-      </div>
+    <section className="demo" id="try" onPointerEnter={() => setTouched(true)}>
       <div className="demo-panel">
         <h2>Go on, press it.</h2>
-        <p>Orange unlocks. Black locks. The motor does the turning, so there is nothing to grip or twist.</p>
+        <p>Outside, press the key and the motor moves the bolt. Inside, turn the whole box by hand. Either way, it’s the same bolt.</p>
+      </div>
+      <div className="demo-scene">
+        <div className="demo-photo">
+          <img className="demo-door" src="./render/door-1600.webp?v=2" srcSet="./render/door-1000.webp?v=2 1000w, ./render/door-1600.webp?v=2 1600w" sizes="(max-width: 900px) 200vw, 100vw" width="1600" height="1000" loading="lazy" alt="An open charcoal door seen from inside the house, with the front path and street beyond it. The BetterKey unit sits above the handle and the deadbolt sticks out of the door edge." />
+          <div className="demo-box" aria-hidden="true">
+            {BOX.filter((n) => touched || n <= STEPS).map((n) => <img key={n} src={`./render/box-${String(n).padStart(2, '0')}.webp`} alt="" style={{ opacity: n === wrap(box) ? 1 : 0 }} />)}
+          </div>
+          <div className="demo-bolt" aria-hidden="true">
+            {BOLT.map((n, i) => <img key={n} src={`./render/bolt-${i}.webp?v=2`} alt="" style={{ opacity: i === bolt ? 1 : 0 }} />)}
+          </div>
+          <span className="demo-state" role="status">{state}</span>
+        </div>
+        <span className="side side-in">Inside</span>
+        <span className="side side-out">Outside</span>
         <div className="fob">
-          {[null, 'unlock', 'lock'].map((s, i) => <img key={i} src={`./render/fob-${i}.webp`} width="560" height="1120" alt="" loading={i ? 'lazy' : 'eager'} style={{ opacity: s === pressed ? 1 : 0 }} />)}
-          <button type="button" className="fob-unlock" aria-pressed={!locked} onClick={() => press('unlock')}><span>Unlock</span></button>
-          <button type="button" className="fob-lock" aria-pressed={locked} onClick={() => press('lock')}><span>Lock</span></button>
+          {[null, 'unlock', 'lock'].map((s, i) => <img key={i} src={`./render/fob-${i}.webp?v=2`} width="560" height="1120" alt="" style={{ opacity: s === pressed ? 1 : 0 }} />)}
+          <button type="button" className="fob-unlock" onClick={() => press('unlock')}><span>Unlock</span></button>
+          <button type="button" className="fob-lock" onClick={() => press('lock')}><span>Lock</span></button>
         </div>
       </div>
+      <label className="turn" style={{ '--p': pos / STEPS, '--a': `${box * 7.5}deg` }}>
+        <span className="turn-fill" />
+        <span className="turn-text">Turn by hand</span>
+        <span className="turn-knob"><i /></span>
+        <input type="range" min="0" max={STEPS} value={goal.to} aria-label="Turn BetterKey by hand" aria-valuetext={`${Math.round(goal.to * 7.5)} degrees, ${goal.to === STEPS ? 'unlocked' : goal.to === 0 ? 'locked' : 'part way'}`}
+          onFocus={() => setTouched(true)} onChange={(e) => { setTouched(true); setGoal({ to: +e.target.value, by: 'hand' }) }} onPointerUp={settle} onPointerCancel={settle} />
+      </label>
       <small>Simulation. V6 design, rendered from our CAD.</small>
     </section>
   )
 }
 
-const TURN = Array.from({ length: 13 }, (_, i) => i)
-
 function Manual() {
-  const [turn, setTurn] = useState(0)
   return (
     <section className="manual" id="manual">
-      <div className="manual-head">
-        <h2>The button is a shortcut. Your hands still work.</h2>
-        <p>If you never press it, the door is still just a door.</p>
+      <div className="manual-copy">
+        <h2>Your key still works like a key.</h2>
+        <p>Same key, same keyhole. BetterKey stays still on the other side of the door.</p>
+        <small>V6 design, rendered from our CAD</small>
       </div>
-      <figure>
-        <div className="manual-media">
-          {TURN.map((n) => <img key={n} src={`./render/turn-${String(n).padStart(2, '0')}.webp`} width="1200" height="750" loading="lazy" alt={n === turn ? `The BetterKey unit turned ${Math.round(n * 7.5)} degrees on its mount` : ''} aria-hidden={n !== turn} style={{ opacity: n === turn ? 1 : 0 }} />)}
-        </div>
-        <figcaption>
-          <h3>Inside, turn the whole box.</h3>
-          <p>A quarter turn by hand slides the bolt.</p>
-          <label className="turn"><span>Drag to turn</span>
-            <input type="range" min="0" max="12" value={turn} onChange={(e) => setTurn(+e.target.value)} aria-valuetext={`${Math.round(turn * 7.5)} degrees, ${turn === 12 ? 'unlocked' : turn === 0 ? 'locked' : 'turning'}`} />
-          </label>
-        </figcaption>
-      </figure>
-      <figure>
-        <div className="manual-media"><img src="./render/key-sides.webp" width="1200" height="900" loading="lazy" alt="The door seen edge-on. BetterKey is on the inside, facing the hallway. A key wearing the BetterKey fob goes into the original keyhole on the street side." /><span className="side side-in">Inside</span><span className="side side-out">Outside</span></div>
-        <figcaption>
-          <h3>Outside, use your key.</h3>
-          <p>Same key, same keyhole. BetterKey stays still on the other side of the door.</p>
-        </figcaption>
-      </figure>
-      <small>V6 design, rendered from our CAD</small>
+      <div className="manual-media"><img src="./render/key-sides.webp?v=2" width="1200" height="900" loading="lazy" alt="The door seen edge-on. BetterKey is on the inside, facing the hallway. A key wearing the BetterKey fob goes into the original keyhole on the street side." /><span className="side side-in">Inside</span><span className="side side-out">Outside</span></div>
     </section>
   )
 }
@@ -200,8 +206,8 @@ function Build() {
         <li className="version-now">
           <div className="version-name"><h3>V6</h3><span>CAD and board layout</span></div>
           <div className="boards">
-            <img className="board-lock" src="./render/board-lock.webp" width="900" height="900" alt="The U-shaped circuit board for the lock unit, rendered from its layout file" loading="lazy" />
-            <img className="board-key" src="./render/board-key.webp" width="400" height="690" alt="The small circuit board for the key, rendered from its layout file" loading="lazy" />
+            <img className="board-lock" src="./render/board-lock.webp?v=2" width="900" height="900" alt="The U-shaped circuit board for the lock unit, rendered from its layout file" loading="lazy" />
+            <img className="board-key" src="./render/board-key.webp?v=2" width="400" height="690" alt="The small circuit board for the key, rendered from its layout file" loading="lazy" />
           </div>
           <div className="version-copy"><h4>Give it its own electronics.</h4><p>One board wraps around the motor. The other is small enough to sit on your key. Shown at the same scale.</p></div>
         </li>
