@@ -91,7 +91,7 @@ function Demo() {
     <section className="demo" id="try" onPointerEnter={() => setTouched(true)}>
       <div className="demo-panel">
         <h2>Go on, press it.</h2>
-        <p>Outside, press the key and the motor moves the bolt. Inside, turn the whole box by hand. Either way, it’s the same bolt.</p>
+        <p>On your key, orange unlocks and black locks. From inside, you can also turn the whole box by hand.</p>
       </div>
       <div className="demo-scene">
         <div className="demo-photo">
@@ -102,14 +102,12 @@ function Demo() {
           <div className="demo-bolt" aria-hidden="true">
             {BOLT.map((n, i) => <img key={n} src={`./render/bolt-${i}.webp?v=2`} alt="" style={{ opacity: i === bolt ? 1 : 0 }} />)}
           </div>
-          <span className="demo-state" role="status">{state}</span>
+          <span className="demo-state sr" role="status">{state}</span>
         </div>
-        <span className="side side-in">Inside</span>
-        <span className="side side-out">Outside</span>
         <div className="fob">
           {[null, 'unlock', 'lock'].map((s, i) => <img key={i} src={`./render/fob-${i}.webp?v=2`} width="560" height="1120" alt="" style={{ opacity: s === pressed ? 1 : 0 }} />)}
-          <button type="button" className="fob-unlock" onClick={() => press('unlock')}><span>Unlock</span></button>
-          <button type="button" className="fob-lock" onClick={() => press('lock')}><span>Lock</span></button>
+          <button type="button" className="fob-unlock" onClick={() => press('unlock')}><span className="sr">Unlock</span></button>
+          <button type="button" className="fob-lock" onClick={() => press('lock')}><span className="sr">Lock</span></button>
         </div>
       </div>
       <label className="turn" style={{ '--p': pos / STEPS, '--a': `${box * 7.5}deg` }}>
