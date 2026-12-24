@@ -77,7 +77,7 @@ function Demo() {
   return (
     <section className="demo" id="try">
       <div className="demo-scene">
-        <img className="demo-door" src="./render/door-1600.webp" srcSet="./render/door-1000.webp 1000w, ./render/door-1600.webp 1600w" sizes="(max-width: 900px) 190vw, 100vw" width="1600" height="1000" loading="lazy" alt="An open charcoal door seen from inside. The BetterKey unit sits above the handle and the deadbolt sticks out of the door edge." />
+        <img className="demo-door" src="./render/door-1600.webp" srcSet="./render/door-1000.webp 1000w, ./render/door-1600.webp 1600w" sizes="(max-width: 900px) 190vw, 100vw" width="1600" height="1000" loading="lazy" alt="An open charcoal door seen from inside the house, with the front path and street beyond it. The BetterKey unit sits above the handle and the deadbolt sticks out of the door edge." />
         <div className="demo-bolt" aria-hidden="true">
           {BOLT.map((n, i) => <img key={n} src={`./render/bolt-${i}.webp`} alt="" loading="lazy" style={{ opacity: i === frame ? 1 : 0 }} />)}
         </div>
@@ -120,10 +120,10 @@ function Manual() {
         </figcaption>
       </figure>
       <figure>
-        <div className="manual-media"><img src="./render/key.webp" width="1200" height="900" loading="lazy" alt="The outside of the door. A key wearing the BetterKey fob is pushed into the original keyhole." /></div>
+        <div className="manual-media"><img src="./render/key-sides.webp" width="1200" height="900" loading="lazy" alt="The door seen edge-on. BetterKey is on the inside, facing the hallway. A key wearing the BetterKey fob goes into the original keyhole on the street side." /><span className="side side-in">Inside</span><span className="side side-out">Outside</span></div>
         <figcaption>
           <h3>Outside, use your key.</h3>
-          <p>Same key, same keyhole. The box inside stays still.</p>
+          <p>Same key, same keyhole. BetterKey stays still on the other side of the door.</p>
         </figcaption>
       </figure>
       <small>V6 design, rendered from our CAD</small>
