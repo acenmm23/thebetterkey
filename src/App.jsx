@@ -12,8 +12,8 @@ function Nav() {
     <header className="nav">
       <a href="#top" className="brand" aria-label="theBetterKey home">thebetterkey</a>
       <nav aria-label="Main">
-        <a className="nav-link" href="#try">Try it</a>
         <a className="nav-link" href="#inside">Inside</a>
+        <a className="nav-link" href="#try">Try it</a>
         <a className="nav-link" href="#build">The build</a>
         <a className="pill" href="#waitlist">Join waitlist</a>
       </nav>
@@ -231,5 +231,5 @@ function Footer() {
 }
 
 export default function App() {
-  return <><Nav /><main><Hero /><Proof /><Demo /><Manual /><Exploded /><Without /><Build /><Waitlist /></main><Footer /></>
+  return <><Nav /><main><Hero /><Exploded /><Demo /><Manual /><Proof /><Without /><Build /><Waitlist /></main><Footer /></>
 }
