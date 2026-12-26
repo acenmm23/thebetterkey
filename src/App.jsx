@@ -152,7 +152,7 @@ function Manual() {
         <p>Same key, same keyhole. BetterKey stays still on the other side of the door.</p>
         <small>V11 design, rendered from our CAD</small>
       </div>
-      <div className="manual-media"><img src="./render/key-sides.webp?v=4" width="1200" height="900" loading="lazy" alt="The door seen edge-on. BetterKey is on the inside, facing the hallway. A key wearing the BetterKey fob goes into the original keyhole on the street side." />{reducedMotion() ? <img className="keyhole" src="./render/slot-13.webp?v=4" alt="" /> : <canvas className="keyhole" id="keyhole" width="1200" height="900" aria-hidden="true" />}<span className="side side-in">Inside</span><span className="side side-out">Outside</span></div>
+      <div className="manual-media"><img src="./render/key-sides.webp?v=4" width="1200" height="900" loading="lazy" alt="The door seen edge-on. BetterKey is on the inside, facing the hallway. A key wearing the BetterKey fob goes into the original keyhole on the street side." />{reducedMotion() ? <img className="keyhole" src="./render/slot-25.webp?v=5" alt="" /> : <canvas className="keyhole" id="keyhole" width="1200" height="900" aria-hidden="true" />}<span className="side side-in">Inside</span><span className="side side-out">Outside</span></div>
     </section>
   )
 }
@@ -191,8 +191,8 @@ const versions = [
 ]
 
 const latest = {
-  name: 'V11', kind: 'CAD', src: './build/betterkey-v11-pair-800.jpg', full: './build/betterkey-v11-pair-1640.jpg', width: 1640, height: 1093,
-  alt: 'The finished V11 lock, a white rounded box, next to a house key wearing the white two-button fob',
+  name: 'V11', kind: 'CAD', src: './build/betterkey-v11-set-800.jpg', full: './build/betterkey-v11-set-1640.jpg', width: 1640, height: 1093,
+  alt: 'The finished V11 lock, a white rounded box, next to two house keys, one with a white fob and one with a black fob',
   title: 'Make it turn properly.', copy: 'The whole box now turns smoothly by hand, and the fob got slimmer.',
 }
 
@@ -202,7 +202,7 @@ const status = [
   ['Designed', 'V11 enclosure and the fob for your key', 'In CAD'],
   ['Designed', 'Circuit boards for the lock and the key', 'Laid out, not made yet'],
   ['Next', 'Firmware, radio range, battery life and security', 'To be built and tested'],
-  ['Not set', 'Which deadbolts fit, price and ship date', 'The waitlist hears first'],
+  ['Not set', 'Which deadbolts fit, how many fobs you get, price and ship date', 'The waitlist hears first'],
 ]
 
 function Version({ v, onZoom }) {

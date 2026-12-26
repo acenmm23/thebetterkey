@@ -44,7 +44,7 @@ small { font-size: 14px; }
 .demo-panel p { margin-top: 14px; max-width: 24em; font-size: clamp(16px, 1.35vw, 20px); line-height: 1.42; }
 .demo > small { position: absolute; left: var(--edge); bottom: 18px; }
 /* The layer cuts the key off at the bottom of the photo but lets it fall in from above. */
-.fob-layer { position: absolute; inset: 0; z-index: 2; clip-path: inset(-300vh 0 var(--below, 0px) 0); pointer-events: none; }
+.fob-layer { position: absolute; inset: 0; z-index: 2; clip-path: inset(-300vh 0 var(--below, 0px) 0); pointer-events: none; will-change: transform; }
 .fob { --landed: 1; position: absolute; left: 77.5%; top: 28%; width: 11.4%; transform-origin: 0 0; pointer-events: auto; } .fob img + img { position: absolute; inset: 0; } .fob .fob-side { opacity: var(--side, 0); } .fob img { width: 100%; filter: drop-shadow(0 3px 3px rgb(0 0 0 / calc(.3 * var(--landed)))) drop-shadow(-10px 30px 26px rgb(0 0 0 / calc(.5 * var(--landed)))); }
 .fob button { position: absolute; left: 14%; width: 72%; height: 14%; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .fob button::after { content: ''; position: absolute; border-radius: 99px; } .fob-unlock::after { inset: 14% 24%; } .fob-lock::after { inset: 14% 34%; }
@@ -62,11 +62,14 @@ small { font-size: 14px; }
 .manual h2 { font-size: clamp(30px, 3.4vw, 48px); } .manual p { margin-top: 16px; max-width: 24em; font-size: 20px; color: var(--soft); } .manual small { display: block; margin-top: 28px; color: var(--soft); }
 .manual-media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 12px; background: var(--door); } .manual-media img { width: 100%; height: 100%; object-fit: cover; } .manual-media .keyhole { position: absolute; inset: 0; width: 100%; height: 100%; }
 
-.pieces { height: 330vh; background: #e2e1db; overflow: clip; } .pieces-pin { position: sticky; top: var(--nav); display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 8px; height: calc(100svh - var(--nav)); padding: clamp(24px, 5vh, 56px) var(--edge) 18px; }
+.pieces { height: 400vh; background: #e2e1db; overflow: clip; } .pieces-pin { position: sticky; top: var(--nav); display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 8px; height: calc(100svh - var(--nav)); padding: clamp(24px, 5vh, 56px) var(--edge) 18px; }
 .pieces-head { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: end; position: relative; z-index: 1; } .pieces-head p { max-width: 28em; font-size: 20px; line-height: 1.42; } .pieces-head p, .pieces-pin > small { color: #4c5052; }
 .pieces-stage { container-type: size; position: relative; }
 .lock-view, .key-view { position: absolute; top: 50%; transform: translate(-50%, -50%); } .lock-view > *, .key-view > * { display: block; width: 100%; height: 100%; }
-.lock-view { left: 27%; height: min(94cqh, 40cqw); aspect-ratio: 1; } .key-view { left: 74%; height: min(98cqh, 42cqw); aspect-ratio: 9 / 8; }
+/* --mm is one real millimetre, so the box and both keys always keep their true sizes next to each other. */
+.pieces-stage > * { --mm: min(100cqh / 126, 100cqw / 290); }
+.lock-view { left: 27%; width: calc(150 * var(--mm)); aspect-ratio: 6 / 5; } .key-view { left: 64%; top: 56%; width: calc(86.8 * var(--mm)); aspect-ratio: 9 / 8; z-index: 1; }
+.dark-key { position: absolute; left: 86%; top: calc(56% - .8 * var(--mm)); width: calc(33.75 * var(--mm)); transform: translate(-50%, -50%); }
 .pieces.is-still { height: auto; } .is-still .pieces-pin { position: static; height: auto; } .is-still .pieces-stage { height: min(620px, 52vw); }
 
 .without { padding: clamp(80px, 10vw, 150px) var(--edge); background: var(--orange); color: #fff; }
@@ -105,8 +108,8 @@ footer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; pad
   .fob { left: 62%; top: 56%; width: 34%; }
   .turn { --h: 68px; --k: 48px; position: relative; display: block; left: 0; top: 0; width: auto; margin: 20px var(--edge) 0; transform: none; } .demo > small { position: static; display: block; padding: 18px var(--edge) 32px; }
   .manual { grid-template-columns: minmax(0, 1fr); }
-  .pieces { height: 300vh; } .pieces-pin { padding-top: 22px; } .pieces-head p { font-size: 18px; }
-  .lock-view { left: 0; top: 0; height: min(50cqh, 54cqw); transform: none; } .key-view { left: auto; right: -4cqw; top: auto; bottom: 0; height: min(62cqh, 74cqw); transform: none; } .is-still .pieces-stage { height: 110vw; }
+  .pieces { height: 360vh; } .pieces-pin { padding-top: 22px; } .pieces-head p { font-size: 18px; }
+  .pieces-stage > * { --mm: min(100cqh / 197, 100cqw / 150); } .lock-view { left: 50%; top: 0; transform: translateX(-50%); } .key-view { left: 66%; top: calc(100% - 36 * var(--mm)); } .dark-key { left: 27%; top: calc(100% - 36.8 * var(--mm)); } .is-still .pieces-stage { height: 131vw; }
   .status dl div { grid-template-columns: minmax(0, 1fr) auto; } .status dl dd:last-child { grid-column: 1 / -1; }
   .waitlist form { flex-direction: column; } .waitlist input { flex: none; }
 }

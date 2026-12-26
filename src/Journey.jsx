@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 
-const FRAMES = 24
-const SLOT_FRAMES = 14
+const KEY_FRAMES = 24
+const LOCK_FRAMES = 40 // the box goes onto its plate and turns to face you, then the lid slides open
+const LID_SHUT = 25 / 39 // the last of those frames with the lid still closed
+const SLOT_FRAMES = 26 // 14 to slide in, 12 to turn the key and pull the deadbolt
 // Where the closed fob sits in the first key frame. fob-0.webp is this same crop, so the two can swap without a jump.
 const FOB = { x: 0.3, y: 42 / 800, w: 350 / 900 }
 // The same for the first keyhole frame: top left corner, width and angle of the fob, as shares of that picture.
@@ -10,7 +12,7 @@ const clamp = (v) => Math.min(1, Math.max(0, v))
 const part = (p, from, to) => clamp((p - from) / (to - from))
 const ease = (t) => t * t * (3 - 2 * t)
 const mix = (a, b, t) => a + (b - a) * t
-const src = (name, i) => `./render/${name}-${String(i).padStart(2, '0')}.webp?v=4`
+const src = (name, i) => `./render/${name}-${String(i).padStart(2, '0')}.webp?v=5`
 
 function player(canvas, name, count, queue) {
   const images = []
@@ -43,7 +45,7 @@ function player(canvas, name, count, queue) {
 }
 
 // One key, followed down the page: the fob closes around it here, it drops into the demo to be pressed,
-// then it flies on and slides into the keyhole. In between it is the real #fob from the demo.
+// then it flies on, slides into the keyhole and turns the deadbolt. In between it is the real #fob from the demo.
 export default function Journey() {
   const section = useRef(null)
   const pin = useRef(null)
@@ -60,8 +62,8 @@ export default function Journey() {
     const hole = document.getElementById('keyhole')
     let raf = 0
     const queue = () => { if (!raf) raf = requestAnimationFrame(draw) }
-    const lock = player(lockCanvas.current, 'lock', FRAMES, queue)
-    const key = player(keyCanvas.current, 'key', FRAMES, queue)
+    const lock = player(lockCanvas.current, 'lock', LOCK_FRAMES, queue)
+    const key = player(keyCanvas.current, 'key', KEY_FRAMES, queue)
     const slot = player(hole, 'slot', SLOT_FRAMES, queue)
 
     // Moves the fob from pose a to pose b. A pose is the middle of the fob on screen, its width and its angle.
@@ -81,8 +83,8 @@ export default function Journey() {
       const nav = parseFloat(getComputedStyle(pin.current).top)
       const box = section.current.getBoundingClientRect()
       const p = clamp((nav - box.top) / (box.height - pin.current.offsetHeight))
-      lock.show(part(p, 0, 0.42))
-      key.show(Math.min(part(p, 0.32, 0.56), 1 - part(p, 0.7, 0.92)))
+      lock.show(p < 0.6 ? part(p, 0, 0.5) : mix(1, LID_SHUT, part(p, 0.6, 0.72)))
+      key.show(Math.min(part(p, 0.5, 0.68), 1 - part(p, 0.76, 0.92)))
 
       const closed = p > 0.94
       const stage = demo.getBoundingClientRect()
@@ -90,8 +92,9 @@ export default function Journey() {
       const middle = picture.top + picture.height / 2
       const gap = middle - stage.bottom
       const fall = clamp((view - stage.top) / (view - nav))
-      const fly = clamp((view * 0.7 - stage.bottom) / (view * 0.1 + gap))
-      const push = part(middle, view * 0.58, view * 0.36)
+      const fly = clamp((view * 0.75 - stage.bottom) / (gap - view * 0.11))
+      const push = clamp((view * 0.86 - middle) / (view * 0.14))
+      const twist = clamp((view * 0.66 - middle) / (view * 0.3))
       const landed = fall >= 1 && fly <= 0
       const inHole = fly >= 1
 
@@ -104,7 +107,7 @@ export default function Journey() {
       fob.style.setProperty('--side', part(fly, 0.35, 0.75))
       // The photo cuts the key off at its bottom edge until the key lifts away.
       layer.style.setProperty('--below', fly <= 0 ? '0px' : `${-fob.offsetWidth * 2 * part(fly, 0, 0.12) - (fly > 0.12 ? view * 3 : 0)}px`)
-      slot.show(push)
+      slot.show((push * 13 + twist * 12) / 25)
 
       const home = layer.getBoundingClientRect()
       const rest = { x: home.left + fob.offsetLeft + fob.offsetWidth / 2, y: home.top + fob.offsetTop + fob.offsetWidth, w: fob.offsetWidth, turn: 0 }
@@ -143,14 +146,15 @@ export default function Journey() {
       <div className="pieces-pin" ref={pin}>
         <div className="pieces-head">
           <h2>One for the door. One for your key.</h2>
-          <p>BetterKey goes over the deadbolt you already have. The fob closes around the key you already carry.</p>
+          <p>BetterKey goes over the deadbolt you already have. The fob closes around the key you already carry, in white or black.</p>
         </div>
         <div className="pieces-stage">
-          <div className="lock-view" role="img" aria-label="The finished BetterKey lock, a small white rounded box">
-            {still ? <img src={src('lock', FRAMES - 1)} alt="" /> : <canvas ref={lockCanvas} aria-hidden="true" />}
+          <div className="lock-view" role="img" aria-label="The BetterKey lock, a small white rounded box that goes onto a plate on the door. Its lid slides up to reach two batteries.">
+            {still ? <img src={src('lock', LOCK_FRAMES - 1)} alt="" /> : <canvas ref={lockCanvas} aria-hidden="true" />}
           </div>
+          <img className="dark-key" src="./render/key-dark.webp?v=5" width="560" height="1120" alt="The same fob in black, on a second key" loading="lazy" />
           <div className="key-view" ref={keyBox} role="img" aria-label="The white two-button fob, whose two halves close around an ordinary house key">
-            {still ? <img src={src('key', FRAMES - 1)} alt="" /> : <canvas ref={keyCanvas} aria-hidden="true" />}
+            {still ? <img src={src('key', KEY_FRAMES - 1)} alt="" /> : <canvas ref={keyCanvas} aria-hidden="true" />}
           </div>
         </div>
         <small>V11 design, rendered from our CAD. Simplified.</small>
