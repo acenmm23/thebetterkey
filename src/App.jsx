@@ -1,6 +1,6 @@
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
-import Exploded from './Exploded.jsx'
+import Journey from './Journey.jsx'
 import Waitlist from './Waitlist.jsx'
 
 const BUILD_LOG_URL = 'https://ahsonengineers.com/projects/betterkey/'
@@ -27,7 +27,7 @@ function Nav() {
       <a href="#top" className="brand" aria-label="theBetterKey home">thebetterkey</a>
       <nav aria-label="Main">
         <div className={`nav-links ${open ? 'is-open' : ''}`} id="nav-links" onClick={() => setOpen(false)}>
-          <a className="nav-link" href="#inside">Inside</a>
+          <a className="nav-link" href="#pieces">The pieces</a>
           <a className="nav-link" href="#try">Try it</a>
           <a className="nav-link" href="#build">The build</a>
         </div>
@@ -126,6 +126,7 @@ function Demo() {
         <div className="fob-layer">
           <div className={`fob ${tried ? '' : 'is-untried'} ${pressed ? `press-${pressed}` : ''}`} id="fob">
             {[null, 'unlock', 'lock'].map((s, i) => <img key={i} src={`./render/fob-${i}.webp?v=3`} width="560" height="1120" alt="" style={{ opacity: s === pressed ? 1 : 0 }} />)}
+            <img className="fob-side" src="./render/fob-side.webp?v=4" width="560" height="1120" alt="" />
             <button type="button" className="fob-unlock" onClick={() => press('unlock')}><span className="sr">Unlock</span></button>
             <button type="button" className="fob-lock" onClick={() => press('lock')}><span className="sr">Lock</span></button>
           </div>
@@ -151,7 +152,7 @@ function Manual() {
         <p>Same key, same keyhole. BetterKey stays still on the other side of the door.</p>
         <small>V11 design, rendered from our CAD</small>
       </div>
-      <div className="manual-media"><img src="./render/key-sides.webp?v=3" width="1200" height="900" loading="lazy" alt="The door seen edge-on. BetterKey is on the inside, facing the hallway. A key wearing the BetterKey fob goes into the original keyhole on the street side." /><span className="side side-in">Inside</span><span className="side side-out">Outside</span></div>
+      <div className="manual-media"><img src="./render/key-sides.webp?v=4" width="1200" height="900" loading="lazy" alt="The door seen edge-on. BetterKey is on the inside, facing the hallway. A key wearing the BetterKey fob goes into the original keyhole on the street side." />{reducedMotion() ? <img className="keyhole" src="./render/slot-13.webp?v=4" alt="" /> : <canvas className="keyhole" id="keyhole" width="1200" height="900" aria-hidden="true" />}<span className="side side-in">Inside</span><span className="side side-out">Outside</span></div>
     </section>
   )
 }
@@ -190,9 +191,9 @@ const versions = [
 ]
 
 const latest = {
-  name: 'V11', kind: 'CAD', src: './build/betterkey-v11-800.jpg', full: './build/betterkey-v11-1640.jpg', width: 1640, height: 1093,
-  alt: 'The V11 lock pulled apart: door plate, latch, bearing, hub, notched disc, housing, motor, circuit board, batteries, cover and lid',
-  title: 'Make it turn properly.', copy: 'A real bearing, a notched disc that clicks into place, and one latch to take the box off the door.',
+  name: 'V11', kind: 'CAD', src: './build/betterkey-v11-pair-800.jpg', full: './build/betterkey-v11-pair-1640.jpg', width: 1640, height: 1093,
+  alt: 'The finished V11 lock, a white rounded box, next to a house key wearing the white two-button fob',
+  title: 'Make it turn properly.', copy: 'The whole box now turns smoothly by hand, and the fob got slimmer.',
 }
 
 const status = [
@@ -232,14 +233,6 @@ function Build() {
       </div>
       <ol className="versions">
         {versions.map((v) => <Version key={v.name} v={v} onZoom={setZoomed} />)}
-        <li className="version-now">
-          <div className="version-name"><h3>V6</h3><span>CAD and board layout</span></div>
-          <div className="boards">
-            <img className="board-lock" src="./render/board-lock.webp?v=3" width="900" height="900" alt="The U-shaped circuit board for the lock unit, rendered from its layout file" loading="lazy" />
-            <img className="board-key" src="./render/board-key.webp?v=3" width="400" height="690" alt="The small circuit board for the key, rendered from its layout file" loading="lazy" />
-          </div>
-          <div className="version-copy"><h4>Give it its own electronics.</h4><p>One board wraps around the motor. The other is small enough to sit on your key. Shown at the same scale.</p></div>
-        </li>
         <Version v={latest} onZoom={setZoomed} />
       </ol>
       <div className="status">
@@ -263,5 +256,5 @@ function Footer() {
 }
 
 export default function App() {
-  return <><Nav /><main><Hero /><Exploded /><Demo /><Manual /><Proof /><Without /><Build /><Waitlist /></main><Footer /></>
+  return <><Nav /><main><Hero /><Journey /><Demo /><Manual /><Proof /><Without /><Build /><Waitlist /></main><Footer /></>
 }
