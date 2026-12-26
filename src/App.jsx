@@ -1,4 +1,4 @@
-import { ArrowUpRight, X } from 'lucide-react'
+import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import Exploded from './Exploded.jsx'
 import Waitlist from './Waitlist.jsx'
@@ -8,14 +8,31 @@ const INSTAGRAM_URL = 'https://instagram.com/ahsonmade'
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 function Nav() {
+  const [open, setOpen] = useState(false)
+  const header = useRef(null)
+  const toggle = useRef(null)
+  useEffect(() => {
+    if (!open) return
+    const outside = (e) => { if (!header.current.contains(e.target)) setOpen(false) }
+    const escape = (e) => { if (e.key === 'Escape') { setOpen(false); toggle.current.focus() } }
+    document.addEventListener('pointerdown', outside)
+    document.addEventListener('keydown', escape)
+    return () => {
+      document.removeEventListener('pointerdown', outside)
+      document.removeEventListener('keydown', escape)
+    }
+  }, [open])
   return (
-    <header className="nav">
+    <header className="nav" ref={header}>
       <a href="#top" className="brand" aria-label="theBetterKey home">thebetterkey</a>
       <nav aria-label="Main">
-        <a className="nav-link" href="#inside">Inside</a>
-        <a className="nav-link" href="#try">Try it</a>
-        <a className="nav-link" href="#build">The build</a>
-        <a className="pill" href="#waitlist">Join waitlist</a>
+        <div className={`nav-links ${open ? 'is-open' : ''}`} id="nav-links" onClick={() => setOpen(false)}>
+          <a className="nav-link" href="#inside">Inside</a>
+          <a className="nav-link" href="#try">Try it</a>
+          <a className="nav-link" href="#build">The build</a>
+        </div>
+        <a className="pill" href="#waitlist" onClick={() => setOpen(false)}>Join waitlist</a>
+        <button type="button" className="nav-toggle" ref={toggle} aria-expanded={open} aria-controls="nav-links" aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}>{open ? <X size={24} /> : <Menu size={24} />}</button>
       </nav>
     </header>
   )
@@ -25,8 +42,8 @@ function Hero() {
   return (
     <section className="hero" id="top">
       <picture>
-        <source media="(max-width: 900px)" srcSet="./render/hero-tall-720.webp?v=2 720w, ./render/hero-tall-1080.webp?v=2 1080w" sizes="100vw" />
-        <img src="./render/hero-2400.webp?v=2" srcSet="./render/hero-1400.webp?v=2 1400w, ./render/hero-2400.webp?v=2 2400w" sizes="100vw" width="2400" height="1350" fetchPriority="high" alt="The white BetterKey unit mounted over the deadbolt on the inside of a charcoal front door. A house key wearing the BetterKey fob, with one orange and one black button, hangs from the handle. The street outside shows through the window beside the door." />
+        <source media="(max-width: 900px)" srcSet="./render/hero-tall-720.webp?v=3 720w, ./render/hero-tall-1080.webp?v=3 1080w" sizes="100vw" />
+        <img src="./render/hero-2400.webp?v=3" srcSet="./render/hero-1400.webp?v=3 1400w, ./render/hero-2400.webp?v=3 2400w" sizes="100vw" width="2400" height="1350" fetchPriority="high" alt="The white BetterKey unit mounted over the deadbolt on the inside of a charcoal front door. A house key wearing the white two-button BetterKey fob hangs from the handle. The street outside shows through the window beside the door." />
       </picture>
       <div className="hero-copy">
         <h1><span>Your key.</span> <span>Now with a button.</span></h1>
@@ -36,7 +53,7 @@ function Hero() {
           <a className="pill pill-ghost" href="#try">Try the button</a>
         </div>
       </div>
-      <small>V6 design, rendered from our CAD</small>
+      <small>V11 design, rendered from our CAD</small>
     </section>
   )
 }
@@ -70,6 +87,7 @@ function Demo() {
   const [goal, setGoal] = useState({ to: 0, by: 'motor' })
   const [pressed, setPressed] = useState(null)
   const [touched, setTouched] = useState(false)
+  const [tried, setTried] = useState(false)
   useEffect(() => {
     if (pos === goal.to) return
     const id = setTimeout(() => setLock((l) => {
@@ -80,6 +98,7 @@ function Demo() {
   }, [pos, goal])
   const press = (which) => {
     setTouched(true)
+    setTried(true)
     setPressed(which)
     setTimeout(() => setPressed(null), 180)
     setGoal({ to: which === 'lock' ? 0 : STEPS, by: 'motor' })
@@ -91,23 +110,25 @@ function Demo() {
     <section className="demo" id="try" onPointerEnter={() => setTouched(true)}>
       <div className="demo-panel">
         <h2>Go on, press it.</h2>
-        <p>On your key, orange unlocks and black locks. From inside, you can also turn the whole box by hand.</p>
+        <p>On your key, the long button unlocks and the short one locks. From inside, you can also turn the whole box by hand.</p>
       </div>
       <div className="demo-scene">
-        <div className="demo-photo">
-          <img className="demo-door" src="./render/door-1600.webp?v=2" srcSet="./render/door-1000.webp?v=2 1000w, ./render/door-1600.webp?v=2 1600w" sizes="(max-width: 900px) 200vw, 100vw" width="1600" height="1000" loading="lazy" alt="An open charcoal door seen from inside the house, with the front path and street beyond it. The BetterKey unit sits above the handle and the deadbolt sticks out of the door edge." />
+        <div className="demo-crop"><div className="demo-photo">
+          <img className="demo-door" src="./render/door-1600.webp?v=3" srcSet="./render/door-1000.webp?v=3 1000w, ./render/door-1600.webp?v=3 1600w" sizes="(max-width: 900px) 200vw, 100vw" width="1600" height="1000" loading="lazy" alt="An open charcoal door seen from inside the house, with the front path and street beyond it. The BetterKey unit sits above the handle and the deadbolt sticks out of the door edge." />
           <div className="demo-box" aria-hidden="true">
-            {BOX.filter((n) => touched || n <= STEPS).map((n) => <img key={n} src={`./render/box-${String(n).padStart(2, '0')}.webp`} alt="" style={{ opacity: n === wrap(box) ? 1 : 0 }} />)}
+            {BOX.filter((n) => touched || n <= STEPS).map((n) => <img key={n} src={`./render/box-${String(n).padStart(2, '0')}.webp?v=3`} alt="" style={{ opacity: n === wrap(box) ? 1 : 0 }} />)}
           </div>
           <div className="demo-bolt" aria-hidden="true">
-            {BOLT.map((n, i) => <img key={n} src={`./render/bolt-${i}.webp?v=2`} alt="" style={{ opacity: i === bolt ? 1 : 0 }} />)}
+            {BOLT.map((n, i) => <img key={n} src={`./render/bolt-${i}.webp?v=3`} alt="" style={{ opacity: i === bolt ? 1 : 0 }} />)}
           </div>
           <span className="demo-state sr" role="status">{state}</span>
-        </div>
-        <div className="fob">
-          {[null, 'unlock', 'lock'].map((s, i) => <img key={i} src={`./render/fob-${i}.webp?v=2`} width="560" height="1120" alt="" style={{ opacity: s === pressed ? 1 : 0 }} />)}
-          <button type="button" className="fob-unlock" onClick={() => press('unlock')}><span className="sr">Unlock</span></button>
-          <button type="button" className="fob-lock" onClick={() => press('lock')}><span className="sr">Lock</span></button>
+        </div></div>
+        <div className="fob-layer">
+          <div className={`fob ${tried ? '' : 'is-untried'} ${pressed ? `press-${pressed}` : ''}`} id="fob">
+            {[null, 'unlock', 'lock'].map((s, i) => <img key={i} src={`./render/fob-${i}.webp?v=3`} width="560" height="1120" alt="" style={{ opacity: s === pressed ? 1 : 0 }} />)}
+            <button type="button" className="fob-unlock" onClick={() => press('unlock')}><span className="sr">Unlock</span></button>
+            <button type="button" className="fob-lock" onClick={() => press('lock')}><span className="sr">Lock</span></button>
+          </div>
         </div>
       </div>
       <label className="turn" style={{ '--p': pos / STEPS, '--a': `${box * 7.5}deg` }}>
@@ -117,7 +138,7 @@ function Demo() {
         <input type="range" min="0" max={STEPS} value={goal.to} aria-label="Turn BetterKey by hand" aria-valuetext={`${Math.round(goal.to * 7.5)} degrees, ${goal.to === STEPS ? 'unlocked' : goal.to === 0 ? 'locked' : 'part way'}`}
           onFocus={() => setTouched(true)} onChange={(e) => { setTouched(true); setGoal({ to: +e.target.value, by: 'hand' }) }} onPointerUp={settle} onPointerCancel={settle} />
       </label>
-      <small>Simulation. V6 design, rendered from our CAD.</small>
+      <small>Simulation. V11 design, rendered from our CAD.</small>
     </section>
   )
 }
@@ -128,9 +149,9 @@ function Manual() {
       <div className="manual-copy">
         <h2>Your key still works like a key.</h2>
         <p>Same key, same keyhole. BetterKey stays still on the other side of the door.</p>
-        <small>V6 design, rendered from our CAD</small>
+        <small>V11 design, rendered from our CAD</small>
       </div>
-      <div className="manual-media"><img src="./render/key-sides.webp?v=2" width="1200" height="900" loading="lazy" alt="The door seen edge-on. BetterKey is on the inside, facing the hallway. A key wearing the BetterKey fob goes into the original keyhole on the street side." /><span className="side side-in">Inside</span><span className="side side-out">Outside</span></div>
+      <div className="manual-media"><img src="./render/key-sides.webp?v=3" width="1200" height="900" loading="lazy" alt="The door seen edge-on. BetterKey is on the inside, facing the hallway. A key wearing the BetterKey fob goes into the original keyhole on the street side." /><span className="side side-in">Inside</span><span className="side side-out">Outside</span></div>
     </section>
   )
 }
@@ -168,14 +189,32 @@ const versions = [
   },
 ]
 
+const latest = {
+  name: 'V11', kind: 'CAD', src: './build/betterkey-v11-800.jpg', full: './build/betterkey-v11-1640.jpg', width: 1640, height: 1093,
+  alt: 'The V11 lock pulled apart: door plate, latch, bearing, hub, notched disc, housing, motor, circuit board, batteries, cover and lid',
+  title: 'Make it turn properly.', copy: 'A real bearing, a notched disc that clicks into place, and one latch to take the box off the door.',
+}
+
 const status = [
   ['Done', 'A motor turning a real deadbolt', 'V1, on the test rig'],
   ['Done', 'Printed enclosures', 'V1 through V4'],
-  ['Designed', 'V6 enclosure and the button for your key', 'In CAD'],
+  ['Designed', 'V11 enclosure and the fob for your key', 'In CAD'],
   ['Designed', 'Circuit boards for the lock and the key', 'Laid out, not made yet'],
   ['Next', 'Firmware, radio range, battery life and security', 'To be built and tested'],
   ['Not set', 'Which deadbolts fit, price and ship date', 'The waitlist hears first'],
 ]
+
+function Version({ v, onZoom }) {
+  return (
+    <li>
+      <div className="version-name"><h3>{v.name}</h3><span>{v.kind}</span></div>
+      <button type="button" className={v.className} onClick={() => onZoom(v)} aria-label={`Enlarge: ${v.alt}`}>
+        <img src={v.src} srcSet={`${v.src} 800w, ${v.full} ${v.width}w`} sizes="(max-width: 860px) 84vw, 55vw" width={v.width} height={v.height} alt="" loading="lazy" decoding="async" />
+      </button>
+      <div className="version-copy"><h4>{v.title}</h4><p>{v.copy}</p></div>
+    </li>
+  )
+}
 
 function Build() {
   const dialogRef = useRef(null)
@@ -192,23 +231,16 @@ function Build() {
         <p className="lede">Designed, printed, broken and rebuilt on one desk in Santa Cruz.</p>
       </div>
       <ol className="versions">
-        {versions.map((v) => (
-          <li key={v.name}>
-            <div className="version-name"><h3>{v.name}</h3><span>{v.kind}</span></div>
-            <button type="button" className={v.className} onClick={() => setZoomed(v)} aria-label={`Enlarge: ${v.alt}`}>
-              <img src={v.src} srcSet={`${v.src} 800w, ${v.full} ${v.width}w`} sizes="(max-width: 860px) 100vw, 55vw" width={v.width} height={v.height} alt="" loading="lazy" decoding="async" />
-            </button>
-            <div className="version-copy"><h4>{v.title}</h4><p>{v.copy}</p></div>
-          </li>
-        ))}
+        {versions.map((v) => <Version key={v.name} v={v} onZoom={setZoomed} />)}
         <li className="version-now">
           <div className="version-name"><h3>V6</h3><span>CAD and board layout</span></div>
           <div className="boards">
-            <img className="board-lock" src="./render/board-lock.webp?v=2" width="900" height="900" alt="The U-shaped circuit board for the lock unit, rendered from its layout file" loading="lazy" />
-            <img className="board-key" src="./render/board-key.webp?v=2" width="400" height="690" alt="The small circuit board for the key, rendered from its layout file" loading="lazy" />
+            <img className="board-lock" src="./render/board-lock.webp?v=3" width="900" height="900" alt="The U-shaped circuit board for the lock unit, rendered from its layout file" loading="lazy" />
+            <img className="board-key" src="./render/board-key.webp?v=3" width="400" height="690" alt="The small circuit board for the key, rendered from its layout file" loading="lazy" />
           </div>
           <div className="version-copy"><h4>Give it its own electronics.</h4><p>One board wraps around the motor. The other is small enough to sit on your key. Shown at the same scale.</p></div>
         </li>
+        <Version v={latest} onZoom={setZoomed} />
       </ol>
       <div className="status">
         <h2>Where it stands</h2>

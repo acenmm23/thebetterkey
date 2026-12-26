@@ -37,7 +37,7 @@ export default function Waitlist() {
         : (
           <form onSubmit={submit}>
             <label className="sr-only" htmlFor="email">Email address</label>
-            <input id="email" name="email" type="email" inputMode="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@email.com" />
+            <input id="email" name="email" type="email" inputMode="email" autoComplete="email" enterKeyHint="send" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@email.com" />
             <button type="submit" className="pill pill-light" disabled={state === 'sending'}>{state === 'sending' ? 'Sending…' : 'Join the waitlist'}</button>
           </form>
         )}
