@@ -36,14 +36,16 @@ small { font-size: 14px; }
 .proof video { width: min(100%, 440px); aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 40%; justify-self: end; border-radius: 12px; background: var(--porcelain); }
 .proof .more { margin-top: 18px; }
 
-.pieces { position: relative; height: 560vh; background: #e2e1db; overflow: clip; } .try-stop { position: absolute; top: calc((100% - 100svh + var(--nav)) * .68); }
+.pieces { position: relative; height: 675vh; background: #e2e1db; overflow: clip; } .try-stop { position: absolute; top: calc((100% - 100svh + var(--nav)) * .744); }
 .pieces-pin { position: sticky; top: var(--nav); display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 8px; height: calc(100svh - var(--nav)); padding: clamp(24px, 5vh, 56px) var(--edge) 18px; }
 .pieces-heads { display: grid; position: relative; z-index: 1; } .pieces-heads > * { grid-area: 1 / 1; opacity: 0; transition: opacity .12s; } .pieces-heads > .is-on { opacity: 1; transition: opacity .25s .12s; }
 .pieces-head { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: end; } .pieces-head p { max-width: 28em; font-size: 20px; line-height: 1.42; } .pieces-head p, .pieces-pin > small { color: #4c5052; }
 /* --mm is one real millimetre, so the box and both keys keep their true sizes next to each other. The key only grows when it is time to press it. */
 .pieces-stage { container-type: size; position: relative; } .pieces-stage > * { --mm: min(100cqh / 150, 100cqw / 345); }
 .lock-view, .key-view { position: absolute; top: 50%; transform: translate(-50%, -50%); } .lock-view > canvas, .key-view > canvas { display: block; width: 100%; height: 100%; }
-.lock-view { left: calc(50% - (60 - 60 * var(--go, 0)) * var(--mm)); width: calc(234 * var(--mm)); aspect-ratio: 1404 / 960; } .key-view { left: calc(50% + 86 * var(--mm)); top: 56%; width: calc(86.8 * var(--mm)); aspect-ratio: 9 / 8; z-index: 1; }
+.lock-view { left: calc(50% - (60 - 60 * var(--go, 0)) * var(--mm)); width: calc(234 * var(--mm)); aspect-ratio: 1404 / 960; } .lock-view { opacity: calc(var(--in, 1) * 3 - 2); }
+/* The fob opens large in the middle, then settles beside the door. */
+.key-view { --big: 1.6; left: calc(50% + 86 * var(--in, 0) * var(--mm)); top: calc(50% + 6% * var(--in, 0)); width: calc(96 * var(--mm)); aspect-ratio: 960 / 900; z-index: 1; transform: translate(-50%, -50%) scale(calc(var(--big) - (var(--big) - 1) * var(--in, 0))); }
 .dark-key { position: absolute; left: calc(50% + 142 * var(--mm)); top: calc(56% - .8 * var(--mm)); width: calc(33.75 * var(--mm)); transform: translate(-50%, -50%); opacity: var(--dark, 1); }
 .side { position: absolute; top: 9%; padding: 7px 15px; border-radius: 99px; background: var(--deep); color: #fff; font-weight: 600; font-size: 16px; line-height: 1.3; opacity: var(--ends, 0); } .side-out { left: 13%; } .side-in { right: 5%; }
 
@@ -54,7 +56,7 @@ small { font-size: 14px; }
 .fob button:hover::after, .press-unlock .fob-unlock::after, .press-lock .fob-lock::after { box-shadow: 0 0 0 3px var(--orange); } .fob button:focus-visible { outline: none; } .fob button:focus-visible::after { outline: 3px solid #d9662b; outline-offset: 3px; }
 .fob-unlock { top: 23.6%; } .fob-lock { top: 37.6%; } .fob.is-untried .fob-unlock::after { animation: press-me 1.8s ease-out infinite; }
 
-.pieces.is-still { height: auto; } .is-still .pieces-pin { position: static; display: block; height: auto; } .is-still .pieces-stage { height: min(620px, 52vw); margin-bottom: 72px; } .still-frame { position: relative; display: block; width: min(100%, 900px); margin: 12px auto 72px; } .is-still .side { opacity: 1; }
+.pieces.is-still { height: auto; } .is-still .pieces-pin { position: static; display: block; height: auto; } .is-still .pieces-stage { height: min(620px, 52vw); margin-bottom: 72px; } .still-frame { position: relative; display: block; width: min(100%, 900px); margin: 12px auto 72px; } .still-open { width: min(100%, 520px); } .is-still .side { opacity: 1; }
 .turn { --h: 60px; --k: 42px; position: absolute; left: calc(50% + 98 * var(--mm)); bottom: 0; width: clamp(220px, 78 * var(--mm), 320px); height: var(--h); transform: translateX(-50%); border-radius: 18px; background: rgb(12 14 16 / .82); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .16), 0 10px 26px rgb(0 0 0 / .35); overflow: hidden; }
 .turn { color: #fff; opacity: var(--press, 0); visibility: hidden; } [data-press] .turn { visibility: visible; }
 .turn-fill, .turn-knob { position: absolute; left: 0; top: 0; height: 100%; pointer-events: none; }
@@ -103,9 +105,9 @@ footer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; pad
   .pieces-head { grid-template-columns: minmax(0, 1fr); gap: 12px; align-items: start; align-content: start; }
 }
 @media (max-width: 900px) {
-  .pieces { height: 500vh; } .pieces-pin { padding-top: 22px; } .pieces-head p { font-size: 18px; }
+  .pieces { height: 600vh; } .pieces-pin { padding-top: 22px; } .pieces-head p { font-size: 18px; }
   .pieces-stage > * { --mm: min(100cqh / 232, 100cqw / 222); --fob: min(118px, (100cqh - 160 * var(--mm)) / 2.04); } .is-still .pieces-stage { height: 118vw; }
-  .lock-view { left: 50%; top: calc((100% - 232 * var(--mm)) / 3 * (1 - var(--press, 0))); transform: translateX(-50%); } .key-view { left: 66%; top: calc(66.67% + 41.3 * var(--mm)); } .dark-key { left: 27%; top: calc(66.67% + 40.5 * var(--mm)); }
+  .lock-view { left: 50%; top: calc((100% - 232 * var(--mm)) / 3 * (1 - var(--press, 0))); transform: translateX(-50%); } .key-view { --big: 2.1; left: calc(50% + 16% * var(--in, 0)); top: calc(50% + (16.67% + 41.3 * var(--mm)) * var(--in, 0)); } .dark-key { left: 27%; top: calc(66.67% + 40.5 * var(--mm)); }
   .fob { left: calc(80% - var(--fob) / 2); top: calc(100% - 2 * var(--fob)); width: var(--fob); } .turn { left: 0; bottom: calc(var(--fob) - var(--h) / 2); width: min(56%, 320px); transform: none; } .side { font-size: 14px; padding: 5px 11px; }
 }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }

@@ -68,8 +68,8 @@ function Hero() {
   return (
     <section className="hero" id="top">
       <picture>
-        <source media="(max-width: 900px)" srcSet="./render/hero-tall-720.webp?v=3 720w, ./render/hero-tall-1080.webp?v=3 1080w" sizes="100vw" />
-        <img src="./render/hero-2400.webp?v=3" srcSet="./render/hero-1400.webp?v=3 1400w, ./render/hero-2400.webp?v=3 2400w" sizes="100vw" width="2400" height="1350" fetchPriority="high" alt="The white BetterKey unit mounted over the deadbolt on the inside of a charcoal front door. A house key wearing the white two-button BetterKey fob hangs from the handle. The street outside shows through the window beside the door." />
+        <source media="(max-width: 900px)" srcSet="./render/hero-tall-720.webp?v=4 720w, ./render/hero-tall-1080.webp?v=4 1080w" sizes="100vw" />
+        <img src="./render/hero-2400.webp?v=4" srcSet="./render/hero-1400.webp?v=4 1400w, ./render/hero-2400.webp?v=4 2400w" sizes="100vw" width="2400" height="1350" fetchPriority="high" alt="The white BetterKey unit mounted over the deadbolt on the inside of a charcoal front door. A house key wearing the white two-button BetterKey fob hangs from the handle. The street outside shows through the window beside the door." />
       </picture>
       <div className="hero-copy">
         <h1><span>Your key.</span> <span>Now with a button.</span></h1>
@@ -133,8 +133,8 @@ const versions = [
 ]
 
 const latest = {
-  name: 'V11', kind: 'CAD', src: './build/betterkey-v11-set-800.jpg', full: './build/betterkey-v11-set-1640.jpg', width: 1640, height: 1093,
-  alt: 'The finished V11 lock, a white rounded box, next to two house keys, one with a white fob and one with a black fob',
+  name: 'V11', kind: 'CAD', src: './build/betterkey-v11-set-800.jpg?v=2', full: './build/betterkey-v11-set-1640.jpg?v=2', width: 1640, height: 1093,
+  alt: 'The V11 lock design, a white rounded box, next to two house keys, one with a white fob and one with a black fob',
   title: 'Make it turn properly.', copy: 'The whole box now turns smoothly by hand, and the fob got slimmer.',
 }
 

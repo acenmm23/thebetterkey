@@ -1,19 +1,21 @@
 import { useEffect, useRef, useState } from 'react'
 
-// One door, one story. Scroll fits BetterKey, stops so the button can be pressed, then swings round and turns the key.
+// One door, one story. An empty fob takes your key and closes. Then scroll fits BetterKey, stops so the button can be pressed, then swings round and turns the key.
 const FRAMES = 94
 const PRESS = 37 // the frame the button demo stops on: fitted, lid shut
-const KEY_FRAMES = 24
+const OPEN_FRAMES = 48
+const OPEN = 0.2 // the share of the scroll the fob opening takes; everything after it runs on its own 0 to 1
 const W = 1404, H = 960
 // Where the extra pictures for the demo sit inside a scene frame, in pixels: x, y, width, height.
 const BOX_AT = [535, 180, 641, 674]
 const BOLT_AT = [232, 335, 238, 397]
-// Where the closed fob sits in the first key frame. fob-0.webp is this same crop, so the two can swap without a jump.
-const FOB = { x: 0.3, y: 42 / 800, w: 350 / 900 }
+// Where the closed fob sits in the last opening frame. fob-0.webp is this same crop, so the two can swap without a jump.
+const FOB = { x: 0.31928, y: 0.12108, w: 0.35319 }
 // The same for the frame where the key reaches the keyhole: top left corner, width and angle of the fob, as shares of that picture.
-const HOLE = { x: 0.0939, y: 0.6199, w: 0.1453, turn: -90.92 }
+const HOLE = { x: 0.0913, y: 0.6162, w: 0.1453, turn: -90.92 }
 const STEPS = 12 // a quarter turn, 7.5 degrees at a time
-const STOP = [0.62, 0.77] // the part of the scroll where the button works
+const STOP = [0.62, 0.77] // the part of the door scene where the button works
+const GATE = STOP.map((v) => OPEN + v * (1 - OPEN)) // the same, as a share of the whole scroll
 
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 const clamp = (v) => Math.min(1, Math.max(0, v))
@@ -21,7 +23,7 @@ const part = (p, from, to) => clamp((p - from) / (to - from))
 const ease = (t) => t * t * (3 - 2 * t)
 const mix = (a, b, t) => a + (b - a) * t
 const wrap = (n) => ((n % 48) + 48) % 48
-const src = (name, i) => `./render/${name}-${String(i).padStart(2, '0')}.webp?v=8`
+const src = (name, i) => `./render/${name}-${String(i).padStart(2, '0')}.webp?v=11`
 
 function frameAt(p) {
   if (p < 0.36) return mix(0, 47, part(p, 0, 0.34))
@@ -63,6 +65,7 @@ function spread(count, first = []) {
 }
 
 const HEADS = [
+  ['Bring your own key.', 'The fob comes empty. The house key you already carry goes inside, and the back closes over it.'],
   ['What’s in the box.', 'BetterKey for your door, and a fob for the key you already carry, in white or black. Your deadbolt stays. It runs on two CR123A batteries, designed to last.'],
   ['Go on, press it.', 'The long button unlocks and the short one locks. From inside, you can also turn the whole box by hand.'],
   ['Your key still works like a key.', 'Same key, same keyhole. BetterKey stays still on the other side of the door.'],
@@ -79,7 +82,7 @@ export default function Journey() {
   const keyCanvas = useRef(null)
   const fobRef = useRef(null)
   const [still] = useState(reduced)
-  const [head, setHead] = useState(still ? 1 : 0)
+  const [head, setHead] = useState(still ? 2 : 0)
 
   // One bolt, two ways to move it. The key's motor moves the bolt and leaves the box still.
   // Turning by hand moves the bolt and the whole box, so the box keeps its own angle.
@@ -120,12 +123,12 @@ export default function Journey() {
     let then = 0
     let shown = ''
     let keyShown = -1
-    let stageHead = still ? 1 : 0
+    let stageHead = still ? 2 : 0
     const queue = () => { if (!raf) raf = requestAnimationFrame(draw) }
     const scene = pictures('scene', spread(FRAMES, [0, PRESS, 47, 67, 93]), queue)
     const turns = pictures('turn', spread(48, []).filter((i) => i > 0), queue)
     const bolts = pictures('pull', [6, 3, 1, 2, 4, 5], queue)
-    const keys = pictures('key', spread(KEY_FRAMES, [0, KEY_FRAMES - 1]), queue)
+    const opening = pictures('open', spread(OPEN_FRAMES, [0, OPEN_FRAMES - 1]), queue)
     const ctx = sceneCanvas.current.getContext('2d')
 
     function paint(frame) {
@@ -169,33 +172,36 @@ export default function Journey() {
       if (Math.abs(next - want) < 0.0004) next = want
       // Before the story moves on, the box and bolt go back to where the next frame expects them.
       const busy = live.current.pos !== 0 || wrap(live.current.box) !== 0
-      if (busy && at >= STOP[0] && at <= STOP[1] && (next < STOP[0] || next > STOP[1])) {
-        next = Math.min(STOP[1], Math.max(STOP[0], next))
+      if (busy && at >= GATE[0] && at <= GATE[1] && (next < GATE[0] || next > GATE[1])) {
+        next = Math.min(GATE[1], Math.max(GATE[0], next))
         setGoal((g) => g.by === 'reset' ? g : { to: 0, by: 'reset' })
       }
       at = next
       if (at !== want) queue()
 
-      paint(Math.round(frameAt(at)))
-      if (at > 0.35) { turns.load(); bolts.load() }
+      const start = part(at, 0, OPEN)
+      const p = part(at, OPEN, 1)
+      paint(Math.round(frameAt(p)))
+      if (p > 0.35) { turns.load(); bolts.load() }
 
-      const k = keys.near(Math.round(Math.min(part(at, 0.4, 0.48), 1 - part(at, 0.5, 0.57)) * (KEY_FRAMES - 1)))
+      const k = opening.near(Math.round(part(start, 0.05, 0.74) * (OPEN_FRAMES - 1)))
       if (k >= 0 && k !== keyShown) {
         keyShown = k
         const c = keyCanvas.current
-        c.width = keys.images[k].naturalWidth
-        c.height = keys.images[k].naturalHeight
-        c.getContext('2d').drawImage(keys.images[k], 0, 0)
+        c.width = opening.images[k].naturalWidth
+        c.height = opening.images[k].naturalHeight
+        c.getContext('2d').drawImage(opening.images[k], 0, 0)
       }
 
-      const loose = at > 0.575 // the key is now the real, clickable one
-      const inDoor = at >= 0.87
-      const ready = at >= STOP[0] && at <= STOP[1]
-      const swing = ease(part(at, STOP[1], 0.865))
+      const loose = p > 0.575 // the key is now the real, clickable one
+      const inDoor = p >= 0.87
+      const ready = p >= STOP[0] && p <= STOP[1]
+      const swing = ease(part(p, STOP[1], 0.865))
+      root.style.setProperty('--in', ease(part(start, 0.76, 1)))
       root.style.setProperty('--go', swing)
-      root.style.setProperty('--dark', 1 - part(at, 0.55, 0.59))
-      root.style.setProperty('--press', Math.min(part(at, 0.6, 0.63), 1 - part(at, STOP[1], 0.785)))
-      root.style.setProperty('--ends', part(at, 0.84, 0.87))
+      root.style.setProperty('--dark', Math.min(part(p, 0, 0.04), 1 - part(p, 0.55, 0.59)))
+      root.style.setProperty('--press', Math.min(part(p, 0.6, 0.63), 1 - part(p, STOP[1], 0.785)))
+      root.style.setProperty('--ends', part(p, 0.84, 0.87))
       root.toggleAttribute('data-press', ready)
       keyCanvas.current.style.opacity = loose ? 0 : 1
       fob.style.opacity = loose && !inDoor ? 1 : 0
@@ -204,7 +210,7 @@ export default function Journey() {
       const home = root.getBoundingClientRect()
       const rest = { x: fob.offsetLeft + fob.offsetWidth / 2, y: fob.offsetTop + fob.offsetWidth, w: fob.offsetWidth, turn: 0 }
       if (!loose || inDoor || ready) fob.style.transform = ''
-      else if (at > STOP[1]) {
+      else if (p > STOP[1]) {
         const c = sceneCanvas.current.getBoundingClientRect()
         const w = c.width * HOLE.w
         const r = HOLE.turn * Math.PI / 180
@@ -216,10 +222,10 @@ export default function Journey() {
       } else {
         const from = keyBox.current.getBoundingClientRect()
         const w = from.width * FOB.w
-        place({ x: from.left - home.left + from.width * FOB.x + w / 2, y: from.top - home.top + from.height * FOB.y + w, w, turn: 0 }, rest, ease(part(at, 0.575, STOP[0])))
+        place({ x: from.left - home.left + from.width * FOB.x + w / 2, y: from.top - home.top + from.height * FOB.y + w, w, turn: 0 }, rest, ease(part(p, 0.575, STOP[0])))
       }
 
-      const h = at < 0.59 ? 0 : at < 0.8 ? 1 : 2
+      const h = start < 0.88 ? 0 : p < 0.59 ? 1 : p < 0.8 ? 2 : 3
       if (h !== stageHead) { stageHead = h; setHead(h) }
     }
 
@@ -227,7 +233,7 @@ export default function Journey() {
     const near = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return
       near.disconnect()
-      if (still) { scene.load(); turns.load(); bolts.load() } else { scene.load(); keys.load() }
+      if (still) { scene.load(); turns.load(); bolts.load() } else { opening.load(); scene.load() }
     }, { rootMargin: '120% 0px' })
     near.observe(section.current)
     window.addEventListener('scroll', queue, { passive: true })
@@ -248,11 +254,11 @@ export default function Journey() {
         <canvas ref={sceneCanvas} width={W} height={H} role="img" aria-label="A cutaway piece of door with a deadbolt. The old thumb turn comes off, a black plate screws on, and the small white BetterKey box pushes onto it. Its lid slides up to reach two batteries. Then the door swings round, and a key wearing the BetterKey fob turns the bolt from outside." />
         {!still && <Sides />}
       </div>
-      {!still && <img className="dark-key" src="./render/key-dark.webp?v=5" width="560" height="1120" alt="The same fob in black, on a second key" loading="lazy" />}
-      {!still && <div className="key-view" ref={keyBox} role="img" aria-label="The white two-button fob, whose two halves close around an ordinary house key"><canvas ref={keyCanvas} aria-hidden="true" /></div>}
+      {!still && <img className="dark-key" src="./render/key-dark.webp?v=11" width="560" height="1120" alt="The same fob in black, on a second key" loading="lazy" />}
+      {!still && <div className="key-view" ref={keyBox} role="img" aria-label="An empty white fob lying open. A brass house key drops in, the back closes over it, and the fob turns to show its two buttons"><canvas ref={keyCanvas} aria-hidden="true" /></div>}
       <div className={`fob ${tried ? '' : 'is-untried'} ${pressed ? `press-${pressed}` : ''}`} ref={fobRef}>
-        {[null, 'unlock', 'lock'].map((s, i) => <img key={i} src={`./render/fob-${i}.webp?v=3`} width="560" height="1120" alt="" style={{ opacity: s === pressed ? 1 : 0 }} />)}
-        <img className="fob-side" src="./render/fob-side.webp?v=8" width="560" height="1120" alt="" />
+        {[null, 'unlock', 'lock'].map((s, i) => <img key={i} src={`./render/fob-${i}.webp?v=11`} width="560" height="1120" alt="" style={{ opacity: s === pressed ? 1 : 0 }} />)}
+        <img className="fob-side" src="./render/fob-side.webp?v=11" width="560" height="1120" alt="" />
         <button type="button" className="fob-unlock" onClick={() => press('unlock')}><span className="sr-only">Unlock</span></button>
         <button type="button" className="fob-lock" onClick={() => press('lock')}><span className="sr-only">Lock</span></button>
       </div>
@@ -266,14 +272,15 @@ export default function Journey() {
       <span className="sr-only" role="status">{state}</span>
     </div>
   )
-  const note = <small>Simulation. V11 design, rendered from our CAD.</small>
+  const note = <small>Simulation from our CAD. Example key shape.</small>
 
   if (still) return (
     <section className="pieces is-still" id="pieces" ref={section}>
       <div className="pieces-pin" ref={pin}>
-        <Head n={0} /><img className="still-frame" src={src('scene', 0)} width={W} height={H} alt="The old thumb turn on a piece of door, with the BetterKey plate and box lined up in front of it" />
-        <div id="try"><Head n={1} /></div>{demo}
-        <Head n={2} /><div className="still-frame"><img src={src('scene', 93)} width={W} height={H} alt="The door seen edge-on, with a key turned in the outside keyhole and BetterKey on the inside" /><Sides /></div>
+        <Head n={0} /><img className="still-frame still-open" src={src('open', 14)} width="960" height="900" alt="An open, empty fob with a brass house key about to go in" />
+        <Head n={1} /><img className="still-frame" src={src('scene', 0)} width={W} height={H} alt="The old thumb turn on a piece of door, with the BetterKey plate and box lined up in front of it" />
+        <div id="try"><Head n={2} /></div>{demo}
+        <Head n={3} /><div className="still-frame"><img src={src('scene', 93)} width={W} height={H} alt="The door seen edge-on, with a key turned in the outside keyhole and BetterKey on the inside" /><Sides /></div>
         {note}
       </div>
     </section>
