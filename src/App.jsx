@@ -5,12 +5,38 @@ import Waitlist from './Waitlist.jsx'
 
 const BUILD_LOG_URL = 'https://ahsonengineers.com/projects/betterkey/'
 const INSTAGRAM_URL = 'https://instagram.com/ahsonmade'
-const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 function Nav() {
   const [open, setOpen] = useState(false)
   const header = useRef(null)
   const toggle = useRef(null)
+  useEffect(() => {
+    const sections = [...document.querySelectorAll('main > section, footer')]
+    const meta = document.querySelector('meta[name="theme-color"]')
+    let raf = 0
+    const paint = () => {
+      raf = 0
+      const bar = header.current
+      const line = bar.offsetHeight + 12 // the section touching the bar, also right after a menu jump
+      const under = sections.find((s) => s.getBoundingClientRect().bottom > line) || sections.at(-1)
+      let color = getComputedStyle(under).backgroundColor
+      if (color === 'rgba(0, 0, 0, 0)') color = 'rgb(255, 255, 255)'
+      const [r, g, b] = color.match(/[\d.]+/g).map(Number)
+      // At the very top the photo runs up behind the bar. Once text can scroll under it, the bar turns solid.
+      bar.style.setProperty('--bar', under.id === 'top' && window.scrollY < 24 ? 'transparent' : color)
+      bar.classList.toggle('is-light', r * 0.3 + g * 0.59 + b * 0.11 > 150)
+      meta.content = color
+    }
+    const queue = () => { if (!raf) raf = requestAnimationFrame(paint) }
+    paint()
+    window.addEventListener('scroll', queue, { passive: true })
+    window.addEventListener('resize', queue)
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('scroll', queue)
+      window.removeEventListener('resize', queue)
+    }
+  }, [])
   useEffect(() => {
     if (!open) return
     const outside = (e) => { if (!header.current.contains(e.target)) setOpen(false) }
@@ -69,90 +95,6 @@ function Proof() {
         <p className="lede">This is V1 on a test rig, turning a real deadbolt from a button press. Everything since has been about making that small enough to live on your door.</p>
         <a className="more" href="#build">See every version</a>
       </div>
-    </section>
-  )
-}
-
-const BOLT = [0, 2, 4, 6, 8, 10, 12]
-
-// The door photo shows the bolt pulled in. The bolt itself is a cutout on top, one CAD-rendered frame at a time.
-const STEPS = 12 // a quarter turn, 7.5 degrees at a time
-const BOX = Array.from({ length: 48 }, (_, i) => i)
-const wrap = (n) => ((n % 48) + 48) % 48
-
-// One bolt, two ways to move it. The key's motor moves the bolt and leaves the box still.
-// Turning by hand moves the bolt and the whole box, so the box keeps its own angle.
-function Demo() {
-  const [{ pos, box }, setLock] = useState({ pos: 0, box: 0 })
-  const [goal, setGoal] = useState({ to: 0, by: 'motor' })
-  const [pressed, setPressed] = useState(null)
-  const [touched, setTouched] = useState(false)
-  const [tried, setTried] = useState(false)
-  useEffect(() => {
-    if (pos === goal.to) return
-    const id = setTimeout(() => setLock((l) => {
-      const step = reducedMotion() ? goal.to - l.pos : Math.sign(goal.to - l.pos)
-      return { pos: l.pos + step, box: goal.by === 'hand' ? l.box + step : l.box }
-    }), goal.by === 'hand' ? 14 : 34)
-    return () => clearTimeout(id)
-  }, [pos, goal])
-  const press = (which) => {
-    setTouched(true)
-    setTried(true)
-    setPressed(which)
-    setTimeout(() => setPressed(null), 180)
-    setGoal({ to: which === 'lock' ? 0 : STEPS, by: 'motor' })
-  }
-  const settle = () => setGoal((g) => g.by === 'hand' ? { to: g.to < STEPS / 2 ? 0 : STEPS, by: 'hand' } : g)
-  const bolt = Math.round(pos / 2)
-  const state = pos === 0 ? 'Locked' : pos === STEPS ? 'Unlocked' : 'Turning'
-  return (
-    <section className="demo" id="try" onPointerEnter={() => setTouched(true)}>
-      <div className="demo-panel">
-        <h2>Go on, press it.</h2>
-        <p>On your key, the long button unlocks and the short one locks. From inside, you can also turn the whole box by hand.</p>
-      </div>
-      <div className="demo-scene">
-        <div className="demo-crop"><div className="demo-photo">
-          <img className="demo-door" src="./render/door-1600.webp?v=3" srcSet="./render/door-1000.webp?v=3 1000w, ./render/door-1600.webp?v=3 1600w" sizes="(max-width: 900px) 200vw, 100vw" width="1600" height="1000" loading="lazy" alt="An open charcoal door seen from inside the house, with the front path and street beyond it. The BetterKey unit sits above the handle and the deadbolt sticks out of the door edge." />
-          <div className="demo-box" aria-hidden="true">
-            {BOX.filter((n) => touched || n <= STEPS).map((n) => <img key={n} src={`./render/box-${String(n).padStart(2, '0')}.webp?v=3`} alt="" style={{ opacity: n === wrap(box) ? 1 : 0 }} />)}
-          </div>
-          <div className="demo-bolt" aria-hidden="true">
-            {BOLT.map((n, i) => <img key={n} src={`./render/bolt-${i}.webp?v=3`} alt="" style={{ opacity: i === bolt ? 1 : 0 }} />)}
-          </div>
-          <span className="demo-state sr" role="status">{state}</span>
-        </div></div>
-        <div className="fob-layer">
-          <div className={`fob ${tried ? '' : 'is-untried'} ${pressed ? `press-${pressed}` : ''}`} id="fob">
-            {[null, 'unlock', 'lock'].map((s, i) => <img key={i} src={`./render/fob-${i}.webp?v=3`} width="560" height="1120" alt="" style={{ opacity: s === pressed ? 1 : 0 }} />)}
-            <img className="fob-side" src="./render/fob-side.webp?v=4" width="560" height="1120" alt="" />
-            <button type="button" className="fob-unlock" onClick={() => press('unlock')}><span className="sr">Unlock</span></button>
-            <button type="button" className="fob-lock" onClick={() => press('lock')}><span className="sr">Lock</span></button>
-          </div>
-        </div>
-      </div>
-      <label className="turn" style={{ '--p': pos / STEPS, '--a': `${box * 7.5}deg` }}>
-        <span className="turn-fill" />
-        <span className="turn-text">Turn by hand</span>
-        <span className="turn-knob"><i /></span>
-        <input type="range" min="0" max={STEPS} value={goal.to} aria-label="Turn BetterKey by hand" aria-valuetext={`${Math.round(goal.to * 7.5)} degrees, ${goal.to === STEPS ? 'unlocked' : goal.to === 0 ? 'locked' : 'part way'}`}
-          onFocus={() => setTouched(true)} onChange={(e) => { setTouched(true); setGoal({ to: +e.target.value, by: 'hand' }) }} onPointerUp={settle} onPointerCancel={settle} />
-      </label>
-      <small>Simulation. V11 design, rendered from our CAD.</small>
-    </section>
-  )
-}
-
-function Manual() {
-  return (
-    <section className="manual" id="manual">
-      <div className="manual-copy">
-        <h2>Your key still works like a key.</h2>
-        <p>Same key, same keyhole. BetterKey stays still on the other side of the door.</p>
-        <small>V11 design, rendered from our CAD</small>
-      </div>
-      <div className="manual-media"><img src="./render/key-sides.webp?v=4" width="1200" height="900" loading="lazy" alt="The door seen edge-on. BetterKey is on the inside, facing the hallway. A key wearing the BetterKey fob goes into the original keyhole on the street side." />{reducedMotion() ? <img className="keyhole" src="./render/slot-25.webp?v=5" alt="" /> : <canvas className="keyhole" id="keyhole" width="1200" height="900" aria-hidden="true" />}<span className="side side-in">Inside</span><span className="side side-out">Outside</span></div>
     </section>
   )
 }
@@ -256,5 +198,5 @@ function Footer() {
 }
 
 export default function App() {
-  return <><Nav /><main><Hero /><Journey /><Demo /><Manual /><Proof /><Without /><Build /><Waitlist /></main><Footer /></>
+  return <><Nav /><main><Hero /><Journey /><Proof /><Without /><Build /><Waitlist /></main><Footer /></>
 }
