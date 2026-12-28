@@ -25,8 +25,8 @@ export default function Waitlist() {
 
   return (
     <section className="waitlist" id="waitlist">
-      <h2>Be first through the door.</h2>
-      <p>Prototype updates, early testing, and first word on price and fit.</p>
+      <h2>Not on sale yet.</h2>
+      <p>We’re still building it. Leave your email and you’ll be the first to know when you can buy one, what it costs and which doors it fits.</p>
       {state === 'sent'
         ? (
           <div className="waitlist-done" ref={done} tabIndex={-1}>

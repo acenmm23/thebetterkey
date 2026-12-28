@@ -57,7 +57,7 @@ function Nav() {
           <a className="nav-link" href="#try">Try it</a>
           <a className="nav-link" href="#build">The build</a>
         </div>
-        <a className="pill" href="#waitlist" onClick={() => setOpen(false)}>Join waitlist</a>
+        <a className="pill" href="#waitlist" onClick={() => setOpen(false)}>Get BetterKey</a>
         <button type="button" className="nav-toggle" ref={toggle} aria-expanded={open} aria-controls="nav-links" aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}>{open ? <X size={24} /> : <Menu size={24} />}</button>
       </nav>
     </header>
@@ -75,7 +75,7 @@ function Hero() {
         <h1><span>Your key.</span> <span>Now with a button.</span></h1>
         <p>BetterKey mounts over the inside of the deadbolt you already have. Press the button on your key and it turns the lock for you. No app. No internet.</p>
         <div className="actions">
-          <a className="pill pill-light" href="#waitlist">Join the waitlist</a>
+          <a className="pill pill-light" href="#waitlist">Get BetterKey</a>
           <a className="pill pill-ghost" href="#try">Try the button</a>
         </div>
       </div>
