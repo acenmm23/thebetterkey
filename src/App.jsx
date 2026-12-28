@@ -27,7 +27,7 @@ function Nav() {
       <a href="#top" className="brand" aria-label="theBetterKey home">thebetterkey</a>
       <nav aria-label="Main">
         <div className={`nav-links ${open ? 'is-open' : ''}`} id="nav-links" onClick={() => setOpen(false)}>
-          <a className="nav-link" href="#pieces">The pieces</a>
+          <a className="nav-link" href="#pieces">In the box</a>
           <a className="nav-link" href="#try">Try it</a>
           <a className="nav-link" href="#build">The build</a>
         </div>

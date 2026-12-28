@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 
 const KEY_FRAMES = 24
-const LOCK_FRAMES = 40 // the box goes onto its plate and turns to face you, then the lid slides open
-const LID_SHUT = 25 / 39 // the last of those frames with the lid still closed
+const LOCK_FRAMES = 48 // the old thumb turn comes off the door, the plate screws on, the box pushes on, the lid slides open
+const LID_SHUT = 37 / 47 // the last of those frames with the lid still closed
 const SLOT_FRAMES = 26 // 14 to slide in, 12 to turn the key and pull the deadbolt
 // Where the closed fob sits in the first key frame. fob-0.webp is this same crop, so the two can swap without a jump.
 const FOB = { x: 0.3, y: 42 / 800, w: 350 / 900 }
@@ -12,7 +12,7 @@ const clamp = (v) => Math.min(1, Math.max(0, v))
 const part = (p, from, to) => clamp((p - from) / (to - from))
 const ease = (t) => t * t * (3 - 2 * t)
 const mix = (a, b, t) => a + (b - a) * t
-const src = (name, i) => `./render/${name}-${String(i).padStart(2, '0')}.webp?v=5`
+const src = (name, i) => `./render/${name}-${String(i).padStart(2, '0')}.webp?v=6`
 
 function player(canvas, name, count, queue) {
   const images = []
@@ -83,8 +83,8 @@ export default function Journey() {
       const nav = parseFloat(getComputedStyle(pin.current).top)
       const box = section.current.getBoundingClientRect()
       const p = clamp((nav - box.top) / (box.height - pin.current.offsetHeight))
-      lock.show(p < 0.6 ? part(p, 0, 0.5) : mix(1, LID_SHUT, part(p, 0.6, 0.72)))
-      key.show(Math.min(part(p, 0.5, 0.68), 1 - part(p, 0.76, 0.92)))
+      lock.show(p < 0.64 ? part(p, 0, 0.58) : mix(1, LID_SHUT, part(p, 0.64, 0.74)))
+      key.show(Math.min(part(p, 0.6, 0.74), 1 - part(p, 0.8, 0.93)))
 
       const closed = p > 0.94
       const stage = demo.getBoundingClientRect()
@@ -145,11 +145,11 @@ export default function Journey() {
     <section className={`pieces ${still ? 'is-still' : ''}`} id="pieces" ref={section}>
       <div className="pieces-pin" ref={pin}>
         <div className="pieces-head">
-          <h2>One for the door. One for your key.</h2>
-          <p>BetterKey goes over the deadbolt you already have. The fob closes around the key you already carry, in white or black.</p>
+          <h2>What’s in the box.</h2>
+          <p>BetterKey for your door, and a fob for the key you already carry, in white or black. Your deadbolt stays. Only the inside thumb turn comes off.</p>
         </div>
         <div className="pieces-stage">
-          <div className="lock-view" role="img" aria-label="The BetterKey lock, a small white rounded box that goes onto a plate on the door. Its lid slides up to reach two batteries.">
+          <div className="lock-view" role="img" aria-label="A cutaway piece of door with a deadbolt. The old thumb turn comes off, a black plate screws on in its place, and the small white BetterKey box pushes onto the plate. Its lid slides up to reach two batteries.">
             {still ? <img src={src('lock', LOCK_FRAMES - 1)} alt="" /> : <canvas ref={lockCanvas} aria-hidden="true" />}
           </div>
           <img className="dark-key" src="./render/key-dark.webp?v=5" width="560" height="1120" alt="The same fob in black, on a second key" loading="lazy" />
@@ -157,7 +157,7 @@ export default function Journey() {
             {still ? <img src={src('key', KEY_FRAMES - 1)} alt="" /> : <canvas ref={keyCanvas} aria-hidden="true" />}
           </div>
         </div>
-        <small>V11 design, rendered from our CAD. Simplified.</small>
+        <small>V11 design, rendered from our CAD</small>
       </div>
     </section>
   )
