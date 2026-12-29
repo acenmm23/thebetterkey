@@ -85,7 +85,7 @@ function spread(count, first = []) {
 const HEADS = [
   ['Keep your key.', 'The key you already carry fits inside BetterKey. No new key. No replacement lock.'],
   ['What’s in the box.', 'BetterKey for your door, and a fob for the key you already carry, in white or black. Your deadbolt stays. It runs on two CR123A batteries, designed to last.'],
-  ['Go on, press it.', 'The long button unlocks and the short one locks. From inside, take hold of the box and turn it.'],
+  ['Go on, press it.', 'From outside, the long button unlocks and the short one locks. From inside, take hold of the box and turn it.'],
   ['Your key still works like a key.', 'Same key, same keyhole. BetterKey stays still on the other side of the door.'],
 ]
 const Head = ({ n, on = true }) => <div className={`pieces-head ${on ? 'is-on' : ''}`}><h2>{HEADS[n][0]}</h2><p>{HEADS[n][1]}</p></div>
@@ -335,6 +335,7 @@ export default function Journey() {
       </div>
       {!still && <img className="dark-key" src="./render/key-dark.webp?v=12" width="560" height="1120" alt="The same fob in black, on a second key" loading="lazy" />}
       {!still && <div className="key-view" ref={keyBox} role="img" aria-label="An empty white fob lying open. A brass house key drops in, the lid hooks on at the top and slides shut, two screws go in at the bottom, the battery door slides over them, and the fob turns to show its two buttons"><canvas ref={keyCanvas} aria-hidden="true" /></div>}
+      <span className="side press-out">Outside</span><span className="side press-in">Inside</span>
       <div className={`fob ${tried ? '' : 'is-untried'} ${pressed ? `press-${pressed}` : ''}`} ref={fobRef}>
         {[true, pressed === 'unlock', pressed === 'lock', lit && !pressed].map((on, i) => <img key={i} src={`./render/fob-${i}.webp?v=12`} width="560" height="1120" alt="" className={on ? 'is-on' : ''} />)}
         <img className="fob-side" src="./render/fob-side.webp?v=12" width="560" height="1120" alt="" />

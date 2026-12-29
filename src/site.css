@@ -43,13 +43,14 @@ small { font-size: 14px; }
 /* --mm is one real millimetre, so the box and both keys keep their true sizes next to each other. The key only grows when it is time to press it. */
 .pieces-stage { container-type: size; position: relative; } .pieces-stage > * { --mm: min(100cqh / 150, 100cqw / 345); }
 .lock-view, .key-view { position: absolute; top: 50%; transform: translate(-50%, -50%); } .lock-view > canvas, .key-view > canvas { display: block; width: 100%; height: 100%; }
-.lock-view { left: calc(50% - (60 - 60 * var(--go, 0)) * var(--mm)); width: calc(234 * var(--mm)); aspect-ratio: 1404 / 960; } .lock-view { opacity: calc(var(--in, 1) * 3 - 2); }
-/* The fob opens large in the middle, then settles beside the door. */
-.key-view { --big: 1.6; left: calc(50% + 86 * var(--in, 0) * var(--mm)); top: calc(50% + 6% * var(--in, 0)); width: calc(96 * var(--mm)); aspect-ratio: 960 / 900; z-index: 1; transform: translate(-50%, -50%) scale(calc(var(--big) - (var(--big) - 1) * var(--in, 0))); }
-.dark-key { position: absolute; left: calc(50% + 142 * var(--mm)); top: calc(56% - .8 * var(--mm)); width: calc(33.75 * var(--mm)); transform: translate(-50%, -50%); opacity: var(--dark, 1); }
+.lock-view { left: calc(50% + (52 - 52 * var(--go, 0)) * var(--mm)); width: calc(234 * var(--mm)); aspect-ratio: 1404 / 960; } .lock-view { opacity: calc(var(--in, 1) * 3 - 2); }
+/* The fob opens large in the middle, then settles on the left, which is the outside of the door. */
+.key-view { --big: 1.6; left: calc(50% - 88 * var(--in, 0) * var(--mm)); top: calc(50% + 6% * var(--in, 0)); width: calc(96 * var(--mm)); aspect-ratio: 960 / 900; z-index: 1; transform: translate(-50%, -50%) scale(calc(var(--big) - (var(--big) - 1) * var(--in, 0))); }
+.dark-key { position: absolute; left: calc(50% - 144 * var(--mm)); top: calc(56% - .8 * var(--mm)); width: calc(33.75 * var(--mm)); transform: translate(-50%, -50%); opacity: var(--dark, 1); }
 .side { position: absolute; top: 9%; padding: 7px 15px; border-radius: 99px; background: var(--deep); color: #fff; font-weight: 600; font-size: 16px; line-height: 1.3; opacity: var(--ends, 0); } .side-out { left: 13%; } .side-in { right: 5%; }
+.press-out, .press-in { top: 0; transform: translateX(-50%); opacity: var(--press, 0); } .press-out { left: calc(50% - 98 * var(--mm)); top: calc(50% - 46 * var(--mm) - 48px); } .press-in { left: calc(50% + 118 * var(--mm)); }
 
-.fob { position: absolute; z-index: 2; left: calc(50% + 75 * var(--mm)); top: calc(44% - 46 * var(--mm)); width: calc(46 * var(--mm)); transform-origin: 0 0; pointer-events: none; filter: drop-shadow(0 calc(16px * var(--press, 0)) calc(18px * var(--press, 0)) rgb(20 23 26 / calc(.3 * var(--press, 0)))); } .fob img { width: 100%; } .fob img + img { position: absolute; inset: 0; opacity: 0; transition: opacity .2s; } .fob img.is-on { opacity: 1; transition-duration: .05s; } .fob .fob-side { opacity: var(--side, 0); }
+.fob { position: absolute; z-index: 2; left: calc(50% - 121 * var(--mm)); top: calc(50% - 46 * var(--mm)); width: calc(46 * var(--mm)); transform-origin: 0 0; pointer-events: none; filter: drop-shadow(0 calc(16px * var(--press, 0)) calc(18px * var(--press, 0)) rgb(20 23 26 / calc(.3 * var(--press, 0)))); } .fob img { width: 100%; } .fob img + img { position: absolute; inset: 0; opacity: 0; transition: opacity .2s; } .fob img.is-on { opacity: 1; transition-duration: .05s; } .fob .fob-side { opacity: var(--side, 0); }
 .fob button { visibility: hidden; position: absolute; left: 14%; width: 72%; height: 14%; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; -webkit-tap-highlight-color: transparent; } [data-press] .fob button { visibility: visible; }
 .fob button::before { content: ''; position: absolute; inset: -70% -12% 0; } .fob .fob-lock::before { inset: 0 -12% -90%; }
 .fob button::after { content: ''; position: absolute; border-radius: 99px; } .fob-unlock::after { inset: 14% 24%; } .fob-lock::after { inset: 14% 34%; }
@@ -108,8 +109,9 @@ footer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; pad
 @media (max-width: 900px) {
   .pieces { height: 656vh; } .pieces-pin { padding-top: 22px; } .pieces-head p { font-size: 18px; }
   .pieces-stage > * { --mm: min(100cqh / 232, 100cqw / 222); --fob: min(118px, (100cqh - 160 * var(--mm)) / 2.04); } .is-still .pieces-stage { height: 118vw; }
-  .lock-view { left: 50%; top: calc((100% - 232 * var(--mm)) / 3 * (1 - var(--press, 0))); transform: translateX(-50%); } .key-view { --big: 2.1; left: calc(50% + 16% * var(--in, 0)); top: calc(50% + (16.67% + 41.3 * var(--mm)) * var(--in, 0)); } .dark-key { left: 27%; top: calc(66.67% + 40.5 * var(--mm)); }
-  .fob { left: calc(80% - var(--fob) / 2); top: calc(100% - 2 * var(--fob)); width: var(--fob); } .hand-state { font-size: 15px; } .side { font-size: 14px; padding: 5px 11px; }
+  .lock-view { left: 50%; top: calc((100% - 232 * var(--mm)) / 3 * (1 - var(--press, 0))); transform: translateX(-50%); } .key-view { --big: 2.1; left: calc(50% - 23% * var(--in, 0)); top: calc(50% + (16.67% + 41.3 * var(--mm)) * var(--in, 0)); } .dark-key { left: 66%; top: calc(66.67% + 40.5 * var(--mm)); }
+  .press-out { left: 23%; top: calc(100% - 2 * var(--fob) - 40px); } .press-in { left: 86%; }
+  .fob { left: calc(23% - var(--fob) / 2); top: calc(100% - 2 * var(--fob)); width: var(--fob); } .hand-state { font-size: 15px; } .side { font-size: 14px; padding: 5px 11px; }
 }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
 @media (max-width: 600px) { .hero { min-height: max(700px + var(--nav), 100svh, 460px + 86vw + var(--nav)); } .hero-copy p { max-width: calc(84vw - var(--edge)); font-size: 17px; } }
@@ -140,4 +142,4 @@ footer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; pad
 @keyframes turn-me { 0%, 55%, 100% { transform: none; } 70% { transform: rotate(60deg); } 85% { transform: rotate(0); } }
 @keyframes press-me { from { box-shadow: 0 0 0 0 rgb(179 79 29 / .9); } 70%, to { box-shadow: 0 0 0 14px rgb(179 79 29 / 0); } }
 @media (max-width: 370px) { .nav .brand { font-size: 19px; } .nav .pill { padding: 0 13px; font-size: 15px; } }
-@media (max-width: 640px) and (max-height: 700px) { .hand-state { left: 30%; } }
+@media (max-width: 640px) and (max-height: 700px) { .press-out { left: 45%; top: calc(100% - 1.6 * var(--fob)); } }
