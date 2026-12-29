@@ -68,8 +68,8 @@ function Hero() {
   return (
     <section className="hero" id="top">
       <picture>
-        <source media="(max-width: 900px)" srcSet="./render/hero-tall-720.webp?v=4 720w, ./render/hero-tall-1080.webp?v=4 1080w" sizes="100vw" />
-        <img src="./render/hero-2400.webp?v=4" srcSet="./render/hero-1400.webp?v=4 1400w, ./render/hero-2400.webp?v=4 2400w" sizes="100vw" width="2400" height="1350" fetchPriority="high" alt="The white BetterKey unit mounted over the deadbolt on the inside of a charcoal front door. A house key wearing the white two-button BetterKey fob hangs from the handle. The street outside shows through the window beside the door." />
+        <source media="(max-width: 900px)" srcSet="./render/hero-tall-720.webp?v=5 720w, ./render/hero-tall-1080.webp?v=5 1080w" sizes="100vw" />
+        <img src="./render/hero-2400.webp?v=5" srcSet="./render/hero-1400.webp?v=5 1400w, ./render/hero-2400.webp?v=5 2400w" sizes="100vw" width="2400" height="1350" fetchPriority="high" alt="The white BetterKey unit mounted over the deadbolt on the inside of a charcoal front door. A house key wearing the white two-button BetterKey fob hangs from the handle. The street outside shows through the window beside the door." />
       </picture>
       <div className="hero-copy">
         <h1><span>Your key.</span> <span>Now with a button.</span></h1>
@@ -132,8 +132,14 @@ const versions = [
   },
 ]
 
+const fob = {
+  name: 'Fob V7', kind: 'CAD, not printed yet', src: './build/betterkey-fob-v7-800.jpg?v=1', full: './build/betterkey-fob-v7-1440.jpg?v=1', width: 1440, height: 900,
+  alt: 'On the left, the earlier fob with four screws in its back. On the right, the new one open, with two hooks on its lid and two screws beside it',
+  title: 'Take out two screws.', copy: 'V6, on the left, had four. On V7 two hooks replace the top pair: the lid drops on, slides 2 mm and locks, and the last two screws stop it sliding back. In CAD the slide first hit the key ring sleeve, two pegs and the battery wire, so each got room to move.',
+}
+
 const latest = {
-  name: 'V11', kind: 'CAD', src: './build/betterkey-v11-set-800.jpg?v=2', full: './build/betterkey-v11-set-1640.jpg?v=2', width: 1640, height: 1093,
+  name: 'V11', kind: 'CAD', src: './build/betterkey-v11-set-800.jpg?v=3', full: './build/betterkey-v11-set-1640.jpg?v=3', width: 1640, height: 1093,
   alt: 'The V11 lock design, a white rounded box, next to two house keys, one with a white fob and one with a black fob',
   title: 'Make it turn properly.', copy: 'The whole box now turns smoothly by hand, and the fob got slimmer.',
 }
@@ -143,6 +149,7 @@ const status = [
   ['Done', 'Printed enclosures', 'V1 through V4'],
   ['Designed', 'V11 enclosure and the fob for your key', 'In CAD'],
   ['Designed', 'Circuit boards for the lock and the key', 'Laid out, not made yet'],
+  ['Next', 'The fob’s sliding lid', 'To be printed, then twisted until it breaks'],
   ['Next', 'Firmware, radio range, battery life and security', 'To be built and tested'],
   ['Not set', 'Which deadbolts fit, how many fobs you get, price and ship date', 'The waitlist hears first'],
 ]
@@ -176,6 +183,7 @@ function Build() {
       <ol className="versions">
         {versions.map((v) => <Version key={v.name} v={v} onZoom={setZoomed} />)}
         <Version v={latest} onZoom={setZoomed} />
+        <Version v={fob} onZoom={setZoomed} />
       </ol>
       <div className="status">
         <h2>Where it stands</h2>
@@ -194,7 +202,7 @@ function Build() {
 }
 
 function Footer() {
-  return <footer><a href="#top" className="brand">thebetterkey</a><span>Built in Santa Cruz, CA</span><a href={INSTAGRAM_URL} target="_blank" rel="noreferrer">Instagram</a><span>© {new Date().getFullYear()}</span></footer>
+  return <footer><a href="#top" className="brand">thebetterkey</a><span>Designed and built by <a href="https://ahsonengineers.com/" target="_blank" rel="noreferrer">Ahson Momin</a> in Santa Cruz, CA</span><a href={INSTAGRAM_URL} target="_blank" rel="noreferrer">Instagram</a><span>© {new Date().getFullYear()}</span></footer>
 }
 
 export default function App() {
