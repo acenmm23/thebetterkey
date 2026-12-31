@@ -70,8 +70,8 @@ function Hero() {
   return (
     <section className="hero" id="top">
       <picture>
-        <source media="(max-width: 900px)" srcSet="./render/hero-tall-720.webp?v=5 720w, ./render/hero-tall-1080.webp?v=5 1080w" sizes="100vw" />
-        <img src="./render/hero-2400.webp?v=5" srcSet="./render/hero-1400.webp?v=5 1400w, ./render/hero-2400.webp?v=5 2400w" sizes="100vw" width="2400" height="1350" fetchPriority="high" alt="The white BetterKey unit mounted over the deadbolt on the inside of a charcoal front door. A house key wearing the white two-button BetterKey fob hangs from the handle. The street outside shows through the window beside the door." />
+        <source media="(max-width: 900px)" srcSet="./render/hero-tall-720.webp?v=6 720w, ./render/hero-tall-1080.webp?v=6 1080w" sizes="100vw" />
+        <img src="./render/hero-2400.webp?v=6" srcSet="./render/hero-1400.webp?v=6 1400w, ./render/hero-2400.webp?v=6 2400w" sizes="100vw" width="2400" height="1350" fetchPriority="high" alt="The white BetterKey unit mounted over the deadbolt on the inside of a dark brown wooden front door. A house key wearing the white two-button BetterKey fob hangs from the handle. The street outside shows through the window beside the door." />
       </picture>
       <div className="hero-copy">
         <h1><span>Your key.</span> <span>Now with a button.</span></h1>
@@ -120,7 +120,7 @@ function Build() {
         <div>
           <p className="version"><s>V11</s> Are we still keeping track?</p>
           <h2>The next one is about to get real.</h2>
-          <p className="lede">New box. New fob. Our own circuit boards, about to go into production.</p>
+          <p className="lede">New box. New fob. <br />Our own circuit boards, about to go into production.</p>
           <div className="actions">
             <a className="pill pill-light" href={INSTAGRAM_URL} target="_blank" rel="noreferrer">Follow the build</a>
             <a className="more" href={BUILD_LOG_URL} target="_blank" rel="noreferrer">Full build log <ArrowUpRight size={17} aria-hidden="true" /></a>
