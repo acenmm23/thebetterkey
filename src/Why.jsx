@@ -33,19 +33,16 @@ export default function Why() {
   return (
     <>
       <section className="why" id="why">
-        <h2>I kept clicking my car key at my front door.</h2>
-        <div className="why-story">
-          <p className="lede">My first car unlocked with one click. A few months in, I caught myself clicking the same key at my house. Nothing happened. But it should have.</p>
-          <p className="why-by">Ahson, building BetterKey</p>
+        <div>
+          <h2>I kept clicking my car key at my front door.</h2>
+          <p>Nothing happened. It should have.</p>
         </div>
         <CarKey />
       </section>
       <section className="login">
-        <div className="login-head">
-          <h2>Your front door doesn’t need a login.</h2>
-          <p>The usual fix is a smart lock. But it can come with an app, an account, your Wi-Fi password, sometimes even a monthly fee. All that just to get into your own house.</p>
-        </div>
+        <h2>Your front door doesn’t need a login.</h2>
         <ul>{['App', 'Account', 'Wi-Fi', 'Cloud', 'Subscription'].map((x) => <li key={x}><span className="sr-only">No </span><s>{x}</s></li>)}</ul>
+        <p>Smart locks can ask for all of that, just to let you into your own house.</p>
       </section>
       <section className="better">
         <h2><span>I didn’t want a smart lock.</span> <span>I just wanted a better key.</span></h2>

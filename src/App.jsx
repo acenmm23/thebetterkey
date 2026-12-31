@@ -97,23 +97,21 @@ function Build() {
         <div>
           <p className="version">V1</p>
           <h2>The first one was big, green and it worked.</h2>
-          <p className="lede">This is V1 on a test rig, turning a real deadbolt from a button press. Everything since has been about making that small enough to live on your door.</p>
+          <p className="lede">One button press, one real deadbolt. Everything since has been about making it smaller.</p>
         </div>
       </section>
       <section className="pile">
         <div className="pile-head">
-          <div>
-            <p className="version">V2, V3, V4…</p>
-            <h2>Then a lot happened in the middle.</h2>
-          </div>
-          <p>Does the lid slide? Does the motor fit? Can you get the batteries out? Print it, measure it, print it again.</p>
+          <p className="version">V2, V3, V4…</p>
+          <h2>Then a lot happened in the middle.</h2>
+          <p>Print it, measure it, print it again.</p>
         </div>
         <img src="./build/betterkey-prints-800.jpg" srcSet="./build/betterkey-prints-800.jpg 800w, ./build/betterkey-prints-1320.jpg 1320w" sizes="(max-width: 1480px) 90vw, 1400px" width="1320" height="700" alt="A desk covered in printed BetterKey boxes in navy, green, orange, black and white, with a motor, a battery pack and calipers" loading="lazy" decoding="async" />
       </section>
       <section className="proof proof-small">
         <div>
           <h2>Then it got small.</h2>
-          <p className="lede">The white one, next to V1. Printed, in hand, with two batteries under a sliding lid.</p>
+          <p className="lede">That’s V1 next to it.</p>
         </div>
         <img src="./build/betterkey-v1-v4-800.jpg" srcSet="./build/betterkey-v1-v4-800.jpg 800w, ./build/betterkey-v1-v4-1500.jpg 1500w" sizes="(max-width: 900px) 90vw, 55vw" width="1500" height="1000" alt="The small white prototype next to the much larger green V1, on a notebook" loading="lazy" decoding="async" />
       </section>
@@ -122,7 +120,7 @@ function Build() {
         <div>
           <p className="version"><s>V11</s> Are we still keeping track?</p>
           <h2>The next one is about to get real.</h2>
-          <p className="lede">New box, new fob, and our own circuit boards about to go into production. Then it goes on a real door.</p>
+          <p className="lede">New box. New fob. Our own circuit boards, about to go into production.</p>
           <div className="actions">
             <a className="pill pill-light" href={INSTAGRAM_URL} target="_blank" rel="noreferrer">Follow the build</a>
             <a className="more" href={BUILD_LOG_URL} target="_blank" rel="noreferrer">Full build log <ArrowUpRight size={17} aria-hidden="true" /></a>
