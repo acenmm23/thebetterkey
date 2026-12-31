@@ -1,8 +1,8 @@
-import { ArrowDown, Lock } from 'lucide-react'
+import { ArrowDown } from 'lucide-react'
 import { useRef, useState } from 'react'
 
-// The car key does nothing here on purpose. Further down the page the same press, on a BetterKey, opens the door.
-const REPLIES = ['Go on, click it.', 'Nothing.', 'Still nothing.', 'Yep. Me too.']
+// Nobody is told to click the car key. Anyone who tries gets nothing, which is the joke.
+const REPLIES = ['', 'Nothing.', 'Still nothing.', 'Yep. Me too.']
 const BUTTONS = ['Unlock', 'Lock', 'Trunk']
 
 function CarKey() {
@@ -18,13 +18,13 @@ function CarKey() {
   }
   return (
     <div className="carkey-wrap">
-      <div className={`carkey ${clicks ? '' : 'is-untried'}`}>
+      <div className="carkey">
         {[0, 1, 2, 3].map((i) => <img key={i} src={`./render/carkey-${i}.webp?v=1`} width="760" height="1520" alt={i ? '' : 'An ordinary black car key with unlock, lock and trunk buttons'} className={i === 0 || i === pressed ? 'is-on' : ''} />)}
         {BUTTONS.map((name, i) => (
           <button key={name} type="button" className={`carkey-${name.toLowerCase()}`} onPointerDown={(e) => { if (!e.button) down(i + 1) }} onPointerUp={up} onPointerLeave={up} onPointerCancel={up} onClick={(e) => click(i + 1, e)}><span className="sr-only">{name}</span></button>
         ))}
       </div>
-      <p className="carkey-reply" role="status"><Lock size={17} aria-hidden="true" />{REPLIES[Math.min(clicks, REPLIES.length - 1)]}</p>
+      <p className={`carkey-reply ${clicks ? 'is-on' : ''}`} role="status">{REPLIES[Math.min(clicks, REPLIES.length - 1)]}</p>
     </div>
   )
 }
@@ -33,8 +33,8 @@ export default function Why() {
   return (
     <>
       <section className="why" id="why">
+        <h2>I kept clicking my car key at my front door.</h2>
         <div className="why-story">
-          <h2>I kept clicking my car key at my front door.</h2>
           <p className="lede">My first car unlocked with one click. A few months in, I caught myself clicking the same key at my house. Nothing happened. But it should have.</p>
           <p className="why-by">Ahson, building BetterKey</p>
         </div>
@@ -43,7 +43,7 @@ export default function Why() {
       <section className="login">
         <div className="login-head">
           <h2>Your front door doesn’t need a login.</h2>
-          <p>The usual fix is a smart lock, and it comes with homework: an app, an account, your Wi-Fi password, sometimes a monthly fee. All that, just to get into your own house.</p>
+          <p>The usual fix is a smart lock. But it can come with an app, an account, your Wi-Fi password, sometimes even a monthly fee. All that just to get into your own house.</p>
         </div>
         <ul>{['App', 'Account', 'Wi-Fi', 'Cloud', 'Subscription'].map((x) => <li key={x}><span className="sr-only">No </span><s>{x}</s></li>)}</ul>
       </section>

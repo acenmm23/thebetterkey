@@ -81,12 +81,12 @@ function Hero() {
           <a className="pill pill-ghost" href="#try">Try the button</a>
         </div>
       </div>
-      <small>V11, coming next</small>
+      <small>Coming next</small>
     </section>
   )
 }
 
-// The history in three beats: V1 worked, V4A3 got small, V11 is on its way.
+// The history in four beats: V1 worked, a lot happened, it got small, the next one is on its way.
 function Build() {
   return (
     <>
@@ -100,18 +100,27 @@ function Build() {
           <p className="lede">This is V1 on a test rig, turning a real deadbolt from a button press. Everything since has been about making that small enough to live on your door.</p>
         </div>
       </section>
+      <section className="pile">
+        <div className="pile-head">
+          <div>
+            <p className="version">V2, V3, V4…</p>
+            <h2>Then a lot happened in the middle.</h2>
+          </div>
+          <p>Does the lid slide? Does the motor fit? Can you get the batteries out? Print it, measure it, print it again.</p>
+        </div>
+        <img src="./build/betterkey-prints-800.jpg" srcSet="./build/betterkey-prints-800.jpg 800w, ./build/betterkey-prints-1320.jpg 1320w" sizes="(max-width: 1480px) 90vw, 1400px" width="1320" height="700" alt="A desk covered in printed BetterKey boxes in navy, green, orange, black and white, with a motor, a battery pack and calipers" loading="lazy" decoding="async" />
+      </section>
       <section className="proof proof-small">
         <div>
-          <p className="version">V4A3</p>
           <h2>Then it got small.</h2>
           <p className="lede">The white one, next to V1. Printed, in hand, with two batteries under a sliding lid.</p>
         </div>
-        <img src="./build/betterkey-v1-v4-800.jpg" srcSet="./build/betterkey-v1-v4-800.jpg 800w, ./build/betterkey-v1-v4-1500.jpg 1500w" sizes="(max-width: 900px) 90vw, 55vw" width="1500" height="1000" alt="The small white V4A3 prototype next to the much larger green V1, on a notebook" loading="lazy" decoding="async" />
+        <img src="./build/betterkey-v1-v4-800.jpg" srcSet="./build/betterkey-v1-v4-800.jpg 800w, ./build/betterkey-v1-v4-1500.jpg 1500w" sizes="(max-width: 900px) 90vw, 55vw" width="1500" height="1000" alt="The small white prototype next to the much larger green V1, on a notebook" loading="lazy" decoding="async" />
       </section>
       <section className="next">
         <img src="./render/v11-dark-1200.webp?v=1" srcSet="./render/v11-dark-1200.webp?v=1 1200w, ./render/v11-dark-2400.webp?v=1 2400w" sizes="100vw" width="2400" height="1350" alt="The V11 BetterKey, a rounded white box, sitting in the dark with light catching its edges" loading="lazy" decoding="async" />
         <div>
-          <p className="version">V11</p>
+          <p className="version"><s>V11</s> Are we still keeping track?</p>
           <h2>The next one is about to get real.</h2>
           <p className="lede">New box, new fob, and our own circuit boards about to go into production. Then it goes on a real door.</p>
           <div className="actions">
