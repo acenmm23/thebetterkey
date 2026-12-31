@@ -344,7 +344,7 @@ export default function Journey() {
       </div>
     </div>
   )
-  const note = <small>{head === 0 && !still ? 'From our CAD, with a KW1 house key. The sliding lid is new and hasn’t been printed yet.' : 'Simulation from our CAD, with a KW1 house key.'}</small>
+  const note = <small>Shown with a KW1 house key.</small>
 
   if (still) return (
     <section className="pieces is-still" id="pieces" ref={section}>
