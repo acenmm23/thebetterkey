@@ -90,9 +90,9 @@
       }
     </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..800;1,300&display=swap" rel="stylesheet">
+    <!-- The font file is named here and in site.css, which saves phones a trip to Google's stylesheet first. -->
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/hankengrotesk/v12/ieVn2YZDLWuGJpnzaiwFXS9tYtpd59A.woff2" />
+    <link rel="preload" as="image" type="image/webp" fetchpriority="high" media="(max-width: 559px), (max-width: 900px) and (min-height: 501px)" href="./render/hero-tall-720.webp?v=6" imagesrcset="./render/hero-tall-720.webp?v=6 720w, ./render/hero-tall-1080.webp?v=6 1080w" imagesizes="100vw" />
   </head>
   <body>
     <div id="root"></div>

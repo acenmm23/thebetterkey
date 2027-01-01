@@ -19,7 +19,7 @@ function CarKey() {
   return (
     <div className="carkey-wrap">
       <div className="carkey">
-        {[0, 1, 2, 3].map((i) => <img key={i} src={`./render/carkey-${i}.webp?v=1`} width="760" height="1520" alt={i ? '' : 'An ordinary black car key with unlock, lock and trunk buttons'} className={i === 0 || i === pressed ? 'is-on' : ''} />)}
+        {[0, 1, 2, 3].map((i) => <img key={i} src={`./render/carkey-${i}.webp?v=1`} srcSet={`./render/m/carkey-${i}.webp?v=1 400w, ./render/carkey-${i}.webp?v=1 760w`} sizes="(max-width: 600px) 132px, 230px" width="760" height="1520" loading="lazy" alt={i ? '' : 'An ordinary black car key with unlock, lock and trunk buttons'} className={i === 0 || i === pressed ? 'is-on' : ''} />)}
         {BUTTONS.map((name, i) => (
           <button key={name} type="button" className={`carkey-${name.toLowerCase()}`} onPointerDown={(e) => { if (!e.button) down(i + 1) }} onPointerUp={up} onPointerLeave={up} onPointerCancel={up} onClick={(e) => click(i + 1, e)}><span className="sr-only">{name}</span></button>
         ))}

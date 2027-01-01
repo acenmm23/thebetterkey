@@ -10,6 +10,9 @@ const W = 1404, H = 960
 // Where the extra pictures for the demo sit inside a scene frame, in pixels: x, y, width, height.
 const BOX_AT = [535, 180, 641, 674]
 const BOLT_AT = [207, 322, 289, 561]
+// Phones get two-thirds size copies from render/m/, so they download and unpack far less. Boxes printed by phone1.py.
+const PHONE = { w: 936, h: 640, box: [354, 118, 432, 454], bolt: [136, 212, 197, 379] }
+const onPhone = () => Math.min(window.screen.width, window.screen.height) < 600
 // Where the closed fob sits in the last opening frame. fob-0.webp is this same crop, so the two can swap without a jump.
 const FOB = { x: 0.31928, y: 0.12108, w: 0.35319 }
 // The same for the frame where the key reaches the keyhole: top left corner, width and angle of the fob, as shares of that picture.
@@ -35,13 +38,13 @@ const track = (from, to) => Array.from({ length: 31 }, (_, i) => onFace(mix(from
 const STOP = [0.62, 0.77] // the part of the door scene where the button works
 const GATE = STOP.map((v) => OPEN + v * (1 - OPEN)) // the same, as a share of the whole scroll
 
-const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+const reduced = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 const clamp = (v) => Math.min(1, Math.max(0, v))
 const part = (p, from, to) => clamp((p - from) / (to - from))
 const ease = (t) => t * t * (3 - 2 * t)
 const mix = (a, b, t) => a + (b - a) * t
 const wrap = (n) => ((n % ROUND) + ROUND) % ROUND
-const src = (name, i) => `./render/${name}-${String(i).padStart(2, '0')}.webp?v=12`
+const src = (name, i, dir = '') => `./render/${dir}${name}-${String(i).padStart(2, '0')}.webp?v=12`
 
 function frameAt(p) {
   if (p < 0.36) return mix(0, 47, part(p, 0, 0.34))
@@ -51,7 +54,7 @@ function frameAt(p) {
   return mix(81, 93, part(p, 0.93, 0.98))
 }
 
-function pictures(name, order, ready) {
+function pictures(name, order, ready, dir, rush) {
   const images = []
   return {
     images,
@@ -59,9 +62,10 @@ function pictures(name, order, ready) {
       if (images.length) return
       order.forEach((i) => {
         const im = new Image()
+        if (rush) im.fetchPriority = 'high'
         images[i] = im
         im.onload = () => { im.ready = true; ready() }
-        im.src = src(name, i)
+        im.src = src(name, i, dir)
       })
     },
     // Until every frame has arrived, use the nearest one that has.
@@ -187,10 +191,15 @@ export default function Journey() {
     let keyShown = -1
     let stageHead = still ? 2 : 0
     const queue = () => { if (!raf) raf = requestAnimationFrame(draw) }
-    const scene = pictures('scene', spread(FRAMES, [0, PRESS, 47, 67, 93]), queue)
-    const turns = pictures('turn', spread(ROUND, []).filter((i) => i > 0), queue)
-    const bolts = pictures('pull', [12, 6, 3, 9, 1, 2, 4, 5, 7, 8, 10, 11], queue)
-    const opening = pictures('open', spread(OPEN_FRAMES, [0, OPEN_FRAMES - 1]), queue)
+    const phone = onPhone()
+    const dir = phone ? 'm/' : ''
+    const [cw, ch, boxAt, boltAt] = phone ? [PHONE.w, PHONE.h, PHONE.box, PHONE.bolt] : [W, H, BOX_AT, BOLT_AT]
+    sceneCanvas.current.width = cw
+    sceneCanvas.current.height = ch
+    const scene = pictures('scene', spread(FRAMES, [0, PRESS, 47, 67, 93]), queue, dir)
+    const turns = pictures('turn', spread(ROUND, []).filter((i) => i > 0), queue, dir)
+    const bolts = pictures('pull', [12, 6, 3, 9, 1, 2, 4, 5, 7, 8, 10, 11], queue, dir, true)
+    const opening = pictures('open', spread(OPEN_FRAMES, [0, OPEN_FRAMES - 1]), queue, dir)
     const ctx = sceneCanvas.current.getContext('2d')
 
     function paint(frame) {
@@ -200,14 +209,14 @@ export default function Journey() {
       const turn = demo ? wrap(live.current.box) : 0
       const pull = demo ? Math.round(live.current.pos / 2) : 0
       const t = turns.images[turn]?.ready ? turn : 0
-      const b = bolts.images[pull]?.ready ? pull : 0
+      const b = pull ? Math.max(0, bolts.near(pull)) : 0
       const key = `${i} ${t} ${b}`
       if (key === shown) return
       shown = key
-      ctx.clearRect(0, 0, W, H)
+      ctx.clearRect(0, 0, cw, ch)
       ctx.drawImage(scene.images[i], 0, 0)
-      if (t) { ctx.clearRect(...BOX_AT); ctx.drawImage(turns.images[t], BOX_AT[0], BOX_AT[1]) }
-      if (b) { ctx.clearRect(...BOLT_AT); ctx.drawImage(bolts.images[b], BOLT_AT[0], BOLT_AT[1]) }
+      if (t) { ctx.clearRect(...boxAt); ctx.drawImage(turns.images[t], boxAt[0], boxAt[1]) }
+      if (b) { ctx.clearRect(...boltAt); ctx.drawImage(bolts.images[b], boltAt[0], boltAt[1]) }
     }
 
     // Moves the fob from pose a to pose b. A pose is the middle of the fob in the stage, its width and its angle.
@@ -244,7 +253,8 @@ export default function Journey() {
       const start = part(at, 0, OPEN)
       const p = part(at, OPEN, 1)
       paint(Math.round(frameAt(p)))
-      if (p > 0.35) { turns.load(); bolts.load() }
+      if (at > 0) bolts.load() // small, and a press has to move the bolt even if someone jumps straight here
+      if (p > 0.35) turns.load()
 
       const k = opening.near(Math.round(part(start, 0.04, 0.8) * (OPEN_FRAMES - 1)))
       if (k >= 0 && k !== keyShown) {
@@ -295,7 +305,7 @@ export default function Journey() {
     const near = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return
       near.disconnect()
-      if (still) { scene.load(); turns.load(); bolts.load() } else { opening.load(); scene.load() }
+      if (still) { bolts.load(); scene.load(); turns.load() } else { opening.load(); scene.load() }
     }, { rootMargin: '120% 0px' })
     near.observe(section.current)
     window.addEventListener('scroll', queue, { passive: true })
@@ -333,12 +343,12 @@ export default function Journey() {
           <span className={`hand-state ${open ? 'is-open' : ''}`} role="status">{open ? <LockOpen size={17} aria-hidden="true" /> : <Lock size={17} aria-hidden="true" />}{state}</span>
         </div>
       </div>
-      {!still && <img className="dark-key" src="./render/key-dark.webp?v=12" width="560" height="1120" alt="The same fob in black, on a second key" loading="lazy" />}
+      {!still && <img className="dark-key" src="./render/key-dark.webp?v=12" srcSet="./render/m/key-dark.webp?v=12 360w, ./render/key-dark.webp?v=12 560w" sizes="60px" width="560" height="1120" alt="The same fob in black, on a second key" loading="lazy" />}
       {!still && <div className="key-view" ref={keyBox} role="img" aria-label="An empty white fob lying open. A brass house key drops in, the lid hooks on at the top and slides shut, two screws go in at the bottom, the battery door slides over them, and the fob turns to show its two buttons"><canvas ref={keyCanvas} aria-hidden="true" /></div>}
       <span className="side press-out">Outside</span><span className="side press-in">Inside</span>
       <div className={`fob ${tried ? '' : 'is-untried'} ${pressed ? `press-${pressed}` : ''}`} ref={fobRef}>
-        {[true, pressed === 'unlock', pressed === 'lock', lit && !pressed].map((on, i) => <img key={i} src={`./render/fob-${i}.webp?v=12`} width="560" height="1120" alt="" className={on ? 'is-on' : ''} />)}
-        <img className="fob-side" src="./render/fob-side.webp?v=12" width="560" height="1120" alt="" />
+        {[true, pressed === 'unlock', pressed === 'lock', lit && !pressed].map((on, i) => <img key={i} src={`./render/fob-${i}.webp?v=12`} srcSet={`./render/m/fob-${i}.webp?v=12 360w, ./render/fob-${i}.webp?v=12 560w`} sizes="(max-width: 900px) 118px, 190px" width="560" height="1120" alt="" loading="lazy" className={on ? 'is-on' : ''} />)}
+        <img className="fob-side" src="./render/fob-side.webp?v=12" srcSet="./render/m/fob-side.webp?v=12 360w, ./render/fob-side.webp?v=12 560w" sizes="(max-width: 900px) 118px, 190px" width="560" height="1120" alt="" loading="lazy" />
         <i className={`fob-glow ${lit ? 'is-on' : ''}`} />
         {['unlock', 'lock'].map((w) => <button key={w} type="button" className={`fob-${w}`} onPointerDown={(e) => { if (!e.button) down(w) }} onPointerUp={up} onPointerLeave={up} onPointerCancel={up} onClick={(e) => press(w, e)}><span className="sr-only">{w === 'unlock' ? 'Unlock' : 'Lock'}</span></button>)}
       </div>
